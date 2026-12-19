@@ -1,0 +1,1031 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Thales Osprey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Inter:wght@400;500&family=Cormorant+Garamond:ital,wght@1,600&family=Libre+Baskerville:wght@700&family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--tx:#f5f2ec;--mut:#a8a49c;--ac:#f0a04b;--red:#d94848;--blue:#3b82f6;--ln:rgba(255,255,255,.14);--hd:.35;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 18px/1.7 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(5,5,5,var(--hd));backdrop-filter:blur(10px);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(5,5,5,var(--hd));backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header div{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px;font:800 20px 'Playfair Display',serif}
+.brand img{width:30px;height:30px}
+.pill{border:1px solid var(--ln);border-radius:99px;padding:9px 18px;font-size:14px;color:var(--tx);text-decoration:none}
+.pill:hover,.pill:focus-visible{border-color:var(--ac);outline:none}
+.hero{position:relative;min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 24px 80px;overflow:hidden}
+.banner{position:absolute;inset:0 0 0;max-width:1500px;margin:auto;z-index:-1;background:url(img/01.jpg) center top/cover no-repeat;filter:brightness(.34);
+-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 100%),linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 45%,transparent 100%),linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+.hero>img{width:min(150px,36vw);margin-bottom:34px}
+.eye{font-size:14px;letter-spacing:.2em;color:var(--mut);margin:0 0 22px}
+h1{font:900 clamp(40px,7vw,88px)/1.04 'Playfair Display',serif;letter-spacing:-.025em;margin:0 0 34px;max-width:14ch;text-wrap:balance}
+.sub{max-width:660px;margin:0;color:#d6d2ca}
+.sub b{color:var(--ac);font-weight:500}
+.sub mark{background:rgba(240,160,75,.18);color:var(--tx);padding:2px 10px;border-radius:6px}
+.hint{margin-top:60px;font-size:14px;color:var(--mut);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint span{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.sides{display:grid;grid-template-columns:minmax(0,560px);justify-content:center;max-width:1060px;margin:0 auto;padding:20px 24px 120px;gap:32px;align-items:stretch}
+.side{opacity:0;transition:opacity .9s,transform .9s}
+.side.red{transform:translateX(-60px)}.side.blue{transform:translateX(60px)}
+.side.in{opacity:1;transform:none}
+.tk{--c:#fff;--cd:rgba(232,196,106,.45);--t:#d9bb74;--g:#e0c070;--bt:#f0d48a;--gd:rgba(232,196,106,.4);--gl:rgba(232,196,106,.22);--bgc:linear-gradient(160deg,rgba(60,47,22,.97),rgba(32,25,12,.98));position:relative;isolation:isolate;display:flex;flex-direction:column;border-radius:16px;filter:drop-shadow(0 20px 22px rgba(0,0,0,.5)) drop-shadow(0 0 8px var(--gl));transition:filter .3s}
+.tk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;border:1px solid var(--g);background:var(--bgc);-webkit-mask:radial-gradient(circle 8.5px at 0 var(--cy,70%),transparent 98%,#000 100%),radial-gradient(circle 8.5px at 100% var(--cy,70%),transparent 98%,#000 100%);-webkit-mask-composite:source-in;mask:radial-gradient(circle 8.5px at 0 var(--cy,70%),transparent 98%,#000 100%),radial-gradient(circle 8.5px at 100% var(--cy,70%),transparent 98%,#000 100%);mask-composite:intersect}
+.pick{position:absolute;top:-13px;left:26px;z-index:2;padding:7px 14px;border-radius:99px;font:700 10px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1b1200;background:linear-gradient(135deg,#fbe39a,#e8b948);box-shadow:0 0 22px rgba(240,190,80,.45)}
+.tk.blue{--g:#fff;--gd:rgba(255,255,255,.35);--gl:rgba(255,255,255,.16);--cd:rgba(255,255,255,.35);--t:#fff;--bt:#fff;--bgc:linear-gradient(160deg,#0d0d0d,#000)}
+.tk.blue .tk-sub,.tk.blue .tk-list{color:#fff}
+.side.in.tk:hover{filter:drop-shadow(0 20px 22px rgba(0,0,0,.5)) drop-shadow(0 0 14px var(--cd))}
+.tk-top{padding:30px 34px 34px;flex:1}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--g)}
+.tk-head svg{width:30px;height:22px;flex:none}
+.tk-tag{font-size:10.5px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;text-align:right;color:var(--g)}
+.tk h2{font:700 clamp(24px,2.5vw,30px)/1.15 'Libre Baskerville',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:var(--t);margin:34px 0 12px}
+.tk-sub{font-size:14px;line-height:1.5;color:var(--mut);margin:0 0 28px}
+.tk-list{list-style:none;margin:0;padding:0;display:grid;gap:16px;font-size:15.5px;line-height:1.45;color:#e8e4dc}
+.tk-list li{display:flex;gap:14px}
+.tk-list svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--c)}
+.tk-cut{position:relative;margin:0 9px;border-top:1px dashed var(--gd)}
+.tk{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-10px;width:19px;height:19px;border-radius:50%;background:transparent;border:1px solid var(--g)}
+.tk-cut::before{left:-18.5px;clip-path:inset(0 0 0 50%)}
+.tk-cut::after{right:-18.5px;clip-path:inset(0 50% 0 0)}
+.side.sel{z-index:20}
+.veil{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .5s}
+body.focus .veil{opacity:1;pointer-events:auto}
+.clone{position:fixed;margin:0;z-index:30;pointer-events:none;transition:none;will-change:transform}
+.fade{position:fixed;inset:0;z-index:40;opacity:0;pointer-events:none}
+.tk-bot{padding:26px 34px 32px}
+.tk-lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t);margin:0 0 18px}
+.btn{display:block;text-align:center;padding:16px 20px;border-radius:10px;font:600 13px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bt);text-decoration:none;background:#000;border:1px solid var(--g);transition:filter .2s,transform .2s}
+
+.btn:hover,.btn:focus-visible{filter:brightness(1.12);transform:translateY(-2px);outline:none}
+@media(max-width:820px){.tk-top{padding:26px 24px 30px}.tk-bot{padding:24px 24px 28px}.side.red:not(.in),.side.blue:not(.in){transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+.p2{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(ellipse at 50% 0,#141414,#000 65%);opacity:0;transition:opacity .7s}
+.p2[hidden]{display:none}.p2.on{opacity:1}
+.p2 header{background:rgba(5,5,5,.85)}
+.p2 .hero2>.logofx{width:min(480px,96vw);aspect-ratio:1/1;margin:-70px auto -10px}
+.logofx canvas{display:block;width:100%;height:100%}
+.p2 .hero2{position:relative}
+.p2 .hero2>*{position:relative;z-index:1}
+.p2 .hero2>canvas.glyphs{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.p2 .hero2{text-align:center;padding:76px 24px 56px}
+.p2 .hero2>img.hero-tw{display:block;width:min(680px,94vw);height:auto;margin:-10px auto 8px;filter:brightness(.82) contrast(1.05);-webkit-mask-image:radial-gradient(ellipse 54% 56% at 50% 50%,#000 18%,rgba(0,0,0,.55) 48%,transparent 100%);mask-image:radial-gradient(ellipse 54% 56% at 50% 50%,#000 18%,rgba(0,0,0,.55) 48%,transparent 100%)}
+.p2 h1{font:900 clamp(38px,7vw,84px)/1.05 'Playfair Display',serif;letter-spacing:-.02em;margin:0 0 20px;max-width:none}
+.p2 .hub{max-width:1100px;margin:0 auto;padding:10px 24px 120px}
+.hub-eye{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#a8a49c}
+.hub-eye span{width:9px;height:9px;border-radius:50%;background:#e0c070;box-shadow:0 0 12px rgba(224,192,112,.7)}
+.hub-h{margin:0;font:700 clamp(32px,5vw,52px)/1.05 'Playfair Display',Georgia,serif;color:#f4f1ea}
+.hub-h em{font-style:normal;color:#e0c070}
+.hub-sub{margin:14px 0 34px;font-size:17px;color:#a8a49c}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
+.hub-c{display:flex;flex-direction:column;background:#0b0b0b;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;transition:border-color .3s,transform .3s}
+.hub-c:hover{border-color:rgba(224,192,112,.7);transform:translateY(-3px)}
+.hub-img{height:210px;position:relative;border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden}
+.hi-mos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#000}
+.hi-mos i{background-size:cover;background-position:center;filter:grayscale(.15) brightness(.85)}
+.hi-case,.hi-me{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(ellipse at 50% 30%,rgba(224,192,112,.28),transparent 65%),linear-gradient(160deg,#1c160a,#050505)}
+.hi-me{background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.16),transparent 65%),linear-gradient(160deg,#151515,#050505)}
+.hub-img b{font:700 64px/1 'Playfair Display',Georgia,serif;color:#e0c070}
+.hi-me b{color:#f4f1ea}
+.hub-img small{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:#a8a49c}
+.hub-b{display:flex;flex-direction:column;flex:1;padding:26px 28px 28px}
+.hub-lab{margin:0 0 12px;font:500 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#8d897f}
+.hub-b h3{margin:0 0 16px;font:700 26px/1.15 'Playfair Display',Georgia,serif;color:#f4f1ea}
+.hub-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.hub-chips span{border:1px solid rgba(224,192,112,.55);border-radius:999px;padding:6px 11px;font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#e0c070}
+.hub-p{margin:0 0 24px;flex:1;font-size:15.5px;line-height:1.65;color:#b9b5ab}
+.hub-p b{color:#e0c070;font-weight:600}
+.hub-b .btn{margin-top:auto}
+.hub-line{height:1px;margin:64px 0 54px;background:linear-gradient(90deg,transparent,rgba(224,192,112,.7) 18%,rgba(224,192,112,.7) 82%,transparent)}
+.hub-more .hub-h{font-size:clamp(28px,4.2vw,44px)}
+.hub-mp{margin:16px 0 28px;max-width:640px;font-size:17px;line-height:1.7;color:#a8a49c}
+.hub-mp b{color:#f4f1ea;font-weight:500}
+.hub-mp b:last-child{color:#e0c070}
+.hub-tools{display:flex;flex-wrap:wrap;gap:16px}
+.hub-tools span{min-width:170px;padding:20px 28px;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#0b0b0b;font:700 22px/1 Inter,sans-serif;letter-spacing:-.01em;color:#f4f1ea;transition:border-color .3s}
+.hub-tools span{display:inline-flex;align-items:center;justify-content:center;gap:12px}.hub-tools svg{width:28px;height:28px;flex:none;color:#e0c070}.hub-tools em{font-style:normal}
+.hub-tools span:hover{border-color:rgba(224,192,112,.7)}
+@media(max-width:560px){.hub-line{margin:48px 0 40px}.hub-tools span{flex:1 1 100%;min-width:0}}
+
+.hub-res{margin-top:84px}
+.hub-res .hub-mp{max-width:700px}
+.res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:6px}
+.res-c{margin:0;background:#0b0b0b;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.res-c:hover{border-color:rgba(224,192,112,.7);transform:translateY(-3px)}
+.res-c.big{grid-row:1/3}.res-c.big img{flex:1;min-height:0;object-fit:contain;background:#fff}
+.res-c img{display:block;width:100%;height:auto;background:#fff}
+.res-c figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;padding:16px 22px 18px;border-top:1px solid rgba(255,255,255,.1)}
+.res-c figcaption b{font:700 22px/1.1 'Playfair Display',Georgia,serif;color:#e0c070}
+.res-c figcaption span{font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8d897f}
+.logo-div{display:flex;align-items:center;gap:22px;margin:78px 0 66px}
+.logo-div i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(224,192,112,.7))}
+.logo-div i:last-child{background:linear-gradient(270deg,transparent,rgba(224,192,112,.7))}
+.logo-div canvas{width:64px;height:auto;flex:none;filter:drop-shadow(0 0 10px rgba(224,192,112,.45))}
+.hub-st .hub-h em{color:#e0c070}@media(max-width:760px){.res-c.big{grid-row:auto}}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:26px;margin-top:34px;align-items:stretch}
+.st-logo{display:flex;align-items:center;justify-content:center;min-height:340px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 50% 38%,rgba(224,192,112,.22),transparent 68%),linear-gradient(160deg,#17130a,#050505)}
+.st-logo canvas{width:56%;max-width:230px;height:auto;filter:drop-shadow(0 0 22px rgba(224,192,112,.4))}
+.st-sub{margin:14px 0 18px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#e0c070}.st-road{margin:0;padding:26px 28px;list-style:none;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#0b0b0b;display:flex;flex-direction:column;justify-content:center;gap:0}
+.st-road li{display:flex;gap:18px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.st-road li:first-child{padding-top:0}.st-road li:last-child{border-bottom:0;padding-bottom:0}
+.st-road i{font:500 12px/1.8 'JetBrains Mono',monospace;letter-spacing:.2em;color:#e0c070;font-style:normal;flex:none;width:28px}
+.st-road b{display:block;margin-bottom:4px;font:700 20px/1.2 'Playfair Display',Georgia,serif;color:#f4f1ea}
+.st-road span{font-size:14.5px;line-height:1.6;color:#a8a49c}
+.st-road em{display:inline-block;margin-left:10px;padding:3px 9px;border:1px solid rgba(224,192,112,.55);border-radius:999px;font:500 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#e0c070;font-style:normal;vertical-align:middle}
+.hub-lang{margin-top:96px}
+.lang-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:34px}.lang-grid>.lang-c{grid-column:span 2}.lang-grid>.lang-c:nth-child(n+4){grid-column:span 3}
+.lang-c{display:flex;flex-direction:column;background:#0b0b0b;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;transition:border-color .3s,transform .3s}
+.lang-c:hover{border-color:rgba(224,192,112,.7);transform:translateY(-3px)}
+.lang-f{height:190px;position:relative;border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;background:#000}
+.lang-grid>.lang-c:nth-child(n+4) .lang-f{height:270px}.lang-f img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.lang-f:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 62%,rgba(0,0,0,.4))}.lang-b ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.7;color:#a8a49c}.lang-b ul li:before{content:"▪";color:#e0c070;margin-right:9px}
+.lang-b{padding:22px 26px 26px}
+.lang-b h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:700 24px/1.1 'Playfair Display',Georgia,serif;color:#f4f1ea}
+.lang-b h3 em{margin-left:auto;padding:5px 10px;border:1px solid rgba(224,192,112,.55);border-radius:999px;font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#e0c070;font-style:normal}
+.lang-b p{margin:0;font-size:14.5px;line-height:1.65;color:#a8a49c}
+.lang-b p b{color:#e0c070;font-weight:600}
+@media(max-width:900px){.lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lang-grid>.lang-c,.lang-grid>.lang-c:nth-child(n+4){grid-column:auto}}@media(max-width:760px){.res-grid,.st-grid,.lang-grid{grid-template-columns:1fr}.logo-div{margin:56px 0 48px}.st-logo{min-height:240px}.hub-res{margin-top:64px}.hub-lang{margin-top:72px}}
+.hub-mt{margin-top:96px}
+.mt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.mt-c{background:#0b0b0b;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px 22px 22px;transition:border-color .3s,transform .3s}
+.mt-c:hover{border-color:rgba(224,192,112,.7);transform:translateY(-3px)}
+.mt-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.mt-c h3{margin:0;font:600 19px/1.25 Inter,sans-serif;color:#f4f1ea}
+.mt-top span{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#6f6c64;white-space:nowrap}
+.mt-c p{margin:6px 0 16px;font-size:13.5px;line-height:1.5;color:#8d897f}
+.mt-t{display:flex;flex-wrap:wrap;gap:8px}
+.mt-t i{font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;padding:6px 11px;border-radius:999px;border:1px solid rgba(224,192,112,.5);color:#e0c070;background:rgba(224,192,112,.06)}
+.mt-t i.w{border-color:rgba(255,255,255,.3);color:#e6e2d8;background:rgba(255,255,255,.04)}
+@media(max-width:760px){.mt-grid{grid-template-columns:1fr}.hub-mt{margin-top:72px}}
+.res-doc{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:22px;padding:26px 30px;border-radius:18px;border:1px solid rgba(224,192,112,.55);background:linear-gradient(120deg,rgba(224,192,112,.10),#0b0b0b 55%);text-decoration:none;color:inherit;transition:border-color .3s,transform .3s,background .3s}
+.res-doc:hover{border-color:#e0c070;transform:translateY(-3px)}
+.res-doc b{display:block;font:700 26px/1.2 'Playfair Display',Georgia,serif;color:#f4f1ea}
+.res-doc small{display:block;margin-top:8px;font:400 14.5px/1.55 Inter,sans-serif;color:#a8a49c}
+.res-doc em{flex:none;font:600 13px/1 Inter,sans-serif;font-style:normal;padding:14px 22px;border-radius:999px;background:#e0c070;color:#000;white-space:nowrap}
+@media(max-width:760px){.res-doc{flex-direction:column;align-items:flex-start;padding:22px}.res-doc b{font-size:22px}}
+.ct{max-width:900px;margin:84px auto 0;padding:0 24px 26px;text-align:center}
+.ct-eye{margin:0 0 22px;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.34em;text-transform:uppercase;color:#8d897f}
+.ct h2{margin:0;font:700 clamp(30px,5.2vw,52px)/1.12 'Playfair Display',Georgia,serif;color:#f4f1ea}
+.ct h2 em{font-style:normal;color:#e0c070}
+.ct-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px}
+.ct-row a,.ct-row span{display:inline-flex;align-items:center;gap:11px;padding:16px 28px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:#0b0b0b;color:#d9d5cb;font:500 15px/1 Inter,sans-serif;text-decoration:none;transition:border-color .3s,color .3s,transform .3s}
+.ct-row a:hover{border-color:#e0c070;color:#fff;transform:translateY(-2px)}
+.ct-row svg{width:19px;height:19px;color:#e0c070;flex:none}
+.ct-foot{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:44px;padding-bottom:30px;font:400 12.5px/1 Inter,sans-serif;letter-spacing:.02em;color:#77746c}
+.ct-foot canvas{width:16px;height:auto;opacity:.85}
+.p2 .ct{margin-top:56px}
+.hub-type{margin:72px auto 0;max-width:820px}
+.hub-type img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+@media(max-width:900px){.hub-grid{grid-template-columns:1fr}.hub-img{height:180px}}
+.p2 .role2{margin:12px auto 0;max-width:560px;padding:0 20px;font:400 15px/1.4 Inter,sans-serif;letter-spacing:0;color:#8f8f8f;text-align:center}
+.p2 .role{margin:0;font:300 14px/1.4 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--mut)}
+.p2 .tab{max-width:520px;margin:0 auto;padding:0 24px 120px}
+.p2 .tk{cursor:default}
+body.p2open{overflow:hidden}
+.p3{position:fixed;inset:0;z-index:60;overflow:auto;background:#000;color:#fff;opacity:0;transition:opacity .6s;font-family:'Archivo',Inter,sans-serif;scroll-behavior:smooth}
+.p3[hidden]{display:none}.p3.on{opacity:1}
+.p3::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:22px 22px;pointer-events:none;z-index:0}
+.p3>*{position:relative;z-index:1}
+.p3 header{position:sticky;top:0;background:rgba(0,0,0,.88);border-bottom:1px solid rgba(255,255,255,.18);z-index:5}
+.p3 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.p3 .nav{position:sticky;top:72px;z-index:4;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+.p3 .nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 24px;scrollbar-width:none}
+.p3 .nav a{flex:none;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 14px;font:600 12.5px/1 Archivo,sans-serif;color:#fff;text-decoration:none;transition:background .2s,color .2s}
+.p3 .nav a:hover,.p3 .nav a:focus-visible{background:#fff;color:#000;outline:none}
+.p3 .top{padding:64px 0 36px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.p3 h1.mc{font:900 clamp(46px,8vw,104px)/.92 Archivo,sans-serif;letter-spacing:-.035em;margin:0 0 20px;max-width:none;text-transform:uppercase;color:#fff}
+.p3 .tag{font:600 clamp(24px,3.4vw,40px)/1.1 Caveat,cursive;color:#d9d9d9;margin:0 0 30px}
+.p3 .eng{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.p3 .eng div{border:1px solid #fff;border-radius:10px;padding:10px;text-align:center}
+.p3 .eng b{display:block;font:800 14px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.p3 .eng span{display:block;margin-top:7px;border-radius:6px;padding:5px;font:700 11px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#111}
+.p3 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.p3 .stat{background:#fff;color:#111;border-radius:12px;padding:16px}
+.p3 .stat small{display:block;font:500 11.5px/1.3 Archivo,sans-serif;color:#666}
+.p3 .stat b{display:block;font:900 clamp(28px,3.4vw,42px)/1.1 Archivo,sans-serif;margin:6px 0 4px}
+.p3 .stat em{font:normal 400 11px/1.3 'JetBrains Mono',monospace;color:#888}
+.p3 .black{margin-top:14px;background:#fff;color:#111;border-radius:14px;padding:26px;display:grid;grid-template-columns:1fr 1.5fr;gap:24px}
+.p3 .black h2{font:900 clamp(24px,3vw,34px)/1.05 Archivo,sans-serif;margin:0}
+.p3 .black p{margin:0;font:400 14px/1.6 Archivo,sans-serif;color:#333}
+.p3 .how h3{font:600 28px/1 Caveat,cursive;margin:6px 0 14px;color:#fff}
+.p3 .pn{padding:18px 18px 22px;margin:0 0 14px;color:#1a1a1a;box-shadow:0 14px 28px rgba(0,0,0,.6);font:600 19px/1.25 Caveat,cursive}
+.p3 .pn.y{background:#ffe480}.p3 .pn.b{background:#cfe4ff}.p3 .pn.p{background:#ffc9de}
+.p3 .pn:nth-child(odd){transform:rotate(-1.6deg)}.p3 .pn:nth-child(even){transform:rotate(1.4deg)}
+.p3 .pod,.p3 .sec{margin:0 0 34px}
+.p3 .tab{display:inline-block;background:#fff;color:#111;border-radius:8px 8px 0 0;padding:6px 14px;font:500 11.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-left:18px}
+.p3 .board{border:1.5px solid var(--b);background:var(--c);color:#161616;border-radius:22px;padding:26px}
+.p3 .bh{display:grid;grid-template-columns:1fr 340px;gap:26px;margin-bottom:24px}
+.p3 .bt{background:#fff;border:2px solid #161616;border-radius:12px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.p3 .bt i{font:normal 500 12px 'JetBrains Mono',monospace;border:1.5px solid #161616;border-radius:6px;padding:3px 7px}
+.p3 .bt h2{margin:0;font:900 clamp(20px,2.8vw,32px)/1.05 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.p3 .bs{margin-top:10px;background:var(--p);border:1.5px solid var(--b);border-radius:10px;padding:12px 16px;font:800 14px Archivo,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.p3 .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.p3 .ch span{border:1.5px solid #161616;background:#fff;border-radius:8px;padding:5px 10px;font:700 11px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.p3 .note{background:#ffe480;padding:16px 18px 20px;font:600 clamp(17px,1.6vw,21px)/1.28 Caveat,cursive;box-shadow:0 12px 24px rgba(0,0,0,.25);transform:rotate(1.2deg);align-self:start}
+.p3 .note small{display:block;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:#555}
+.p3 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px 16px}
+.p3 .ad{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0}
+.p3 .ad:focus-visible .ph{outline:3px solid #161616;outline-offset:3px}
+.p3 .cap{font:700 12px Archivo,sans-serif;margin-bottom:6px;color:#161616}.p3 .cap span{font-weight:400;color:#555}
+.p3 .ph{position:relative;aspect-ratio:9/14;border-radius:12px;overflow:hidden;background:#222;box-shadow:0 8px 18px rgba(0,0,0,.22);transition:transform .25s}
+.p3 .ad:hover .ph{transform:translateY(-4px)}
+.p3 .ph img,.p3 .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p3 .dd{position:absolute;left:8px;top:8px;background:#fff;color:#111;border-radius:99px;padding:4px 9px;font:500 10.5px 'JetBrains Mono',monospace;z-index:2}
+.p3 .pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.92);z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.p3 .pl::after{content:"";position:absolute;left:18px;top:14px;border-left:14px solid #111;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.p3 .ph.s .pl{display:none}
+.p3 .hk{margin:8px 0 0;font:500 12.5px/1.35 Archivo,sans-serif;color:#222}
+.p3 .pod .row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:760px}
+.p3 .pod .ad{position:relative}
+.p3 .pod .m{position:absolute;right:-8px;top:-10px;z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;color:#111;font:900 20px/44px Archivo,sans-serif;text-align:center;border:3px solid #000}
+.p3 .pod h2,.p3 .secT{font:900 clamp(24px,3.6vw,38px)/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 16px}
+.p3 .dco{background:#f1ecff;color:#161616;border-radius:22px;padding:30px;border:1.5px solid #b4a0ee}
+.p3 .dco .big{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.p3 .dco .big b{font:900 clamp(80px,13vw,150px)/.8 Archivo,sans-serif}
+.p3 .dco .big p{margin:0;font:700 clamp(16px,2vw,22px)/1.2 Archivo,sans-serif;max-width:22ch}
+.p3 .dco>p{font:400 15px/1.6 Archivo,sans-serif;max-width:70ch;color:#444}
+.p3 .bar{display:grid;grid-template-columns:90px 1fr 90px;gap:14px;align-items:center;margin:8px 0;font:700 14px Archivo,sans-serif}
+.p3 .bar i{display:block;height:20px;border-radius:5px;background:#161616;min-width:6px}.p3 .bar.k i{background:#8b5fe0}
+.p3 .bar em{font:normal 400 12px 'JetBrains Mono',monospace;text-align:right}
+.p3 .cc{display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px 18px;margin-top:10px}
+.p3 .cc b{font:900 32px Archivo,sans-serif}.p3 .cc strong{display:block;font:700 15px Archivo,sans-serif}.p3 .cc small{font:400 11px 'JetBrains Mono',monospace;color:#777}
+.p3 .lab{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#777;margin:22px 0 4px}
+.p3 .hks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.p3 .hk2{padding:16px 18px 20px;color:#161616;box-shadow:0 12px 24px rgba(0,0,0,.5);position:relative;min-height:190px}
+.p3 .hk2.y{background:#ffe480}.p3 .hk2.b{background:#cfe4ff}.p3 .hk2.p{background:#ffc9de}
+.p3 .hk2:nth-child(3n+1){transform:rotate(-1.4deg)}.p3 .hk2:nth-child(3n+2){transform:rotate(1.1deg)}.p3 .hk2:nth-child(3n){transform:rotate(-.6deg)}
+.p3 .hk2 b{font:900 40px/1 Archivo,sans-serif}.p3 .hk2 b small{font:500 11px 'JetBrains Mono',monospace;margin-left:6px;text-transform:uppercase}
+.p3 .hk2 q{display:block;margin:10px 0;font:600 22px/1.2 Caveat,cursive;quotes:none}
+.p3 .hk2 span{font:400 11px/1.4 'JetBrains Mono',monospace;color:#444}
+.p3 .hk2 em{position:absolute;right:10px;top:10px;border:1.5px solid #161616;border-radius:6px;padding:1px 6px;font:700 11px 'JetBrains Mono',monospace;background:#fff;font-style:normal}
+.p3 .fun{background:#e4f8f4;color:#161616;border-radius:22px;padding:26px;border:1.5px solid #7fcfc1}
+.p3 .fun .bt{margin-bottom:12px}
+.p3 .fb{display:flex;height:16px;border-radius:99px;overflow:hidden;border:1.5px solid #161616;margin:14px 0}
+.p3 .fb i{display:block}
+.p3 .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.p3 .fg div{background:#fff;border:1.5px solid #161616;border-radius:12px;padding:14px}
+.p3 .fg b{display:block;font:900 30px Archivo,sans-serif}.p3 .fg strong{display:block;font:700 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.p3 .fg small{font:400 12px/1.4 Archivo,sans-serif;color:#444}
+.p3 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:18px}
+.p3 .pg a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#000;color:#fff;text-decoration:none;border-radius:10px;padding:13px 16px;font:600 13px/1.3 Archivo,sans-serif;word-break:break-all;transition:transform .2s,background .2s}
+.p3 .pg a:hover,.p3 .pg a:focus-visible{transform:translateY(-2px);background:#222;outline:none}
+.p3 .pg a span{flex:none;font-size:12px}
+.p3 footer{padding:10px 24px 70px;text-align:center;color:#777;font:400 13px Archivo,sans-serif}
+dialog.dlg{border:0;padding:0;border-radius:18px;max-width:min(480px,94vw);width:100%;max-height:92vh;background:#fff;color:#161616;overflow:auto;font-family:Archivo,sans-serif}
+dialog.dlg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.dlg .hd{display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid #ddd;position:sticky;top:0;background:#fff;z-index:2}
+.dlg .hd b{font:700 13px Archivo,sans-serif}.dlg .hd span{border:1px solid #161616;border-radius:99px;padding:3px 10px;font:600 11px Archivo,sans-serif}
+.dlg .hd button{margin-left:auto;all:unset;cursor:pointer;width:34px;height:34px;border:1px solid #ccc;border-radius:9px;text-align:center;font:20px/32px Archivo,sans-serif;margin-left:auto}
+.dlg .md{padding:16px 18px 0;text-align:center}
+.dlg .md video,.dlg .md img{max-width:100%;max-height:60vh;border-radius:14px;background:#111}
+.dlg .mt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 0}
+.dlg .mt div{background:#ecece6;border-radius:9px;padding:9px 11px}.dlg .mt small{display:block;font:500 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#777}
+.dlg .mt b{font:700 13.5px/1.25 Archivo,sans-serif}
+.dlg .bd{padding:6px 18px 22px}.dlg .bd .l{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#777;margin:16px 0 4px}
+.dlg .bd h3{margin:0;font:900 24px/1.1 Archivo,sans-serif}
+.dlg .bd .hkq{background:#ffe480;padding:14px 16px;font:600 20px/1.25 Caveat,cursive;transform:rotate(-.6deg)}
+.dlg .bd p{margin:0;font:400 14.5px/1.55 Archivo,sans-serif}
+@media(max-width:900px){.p3 .top{grid-template-columns:1fr}.p3 .bh{grid-template-columns:1fr}.p3 .stats{grid-template-columns:1fr 1fr}.p3 .black{grid-template-columns:1fr}.p3 .fg{grid-template-columns:1fr}}
+
+
+/* GTA VI inspired planner */
+.p3{background:radial-gradient(ellipse at 50% 0,#3b1366 0,#14052b 55%,#080214 100%) fixed}
+.p3 .board,.p3 .dco,.p3 .fun{background:linear-gradient(180deg,#3a1260 0%,#8a2478 30%,#e8457c 58%,#f2692f 82%,#ffae4a 100%);border:2px solid #ffd27a;box-shadow:0 0 0 4px #1a0733,0 0 40px rgba(255,90,160,.35);border-radius:8px;color:#fff}
+.p3 .tab{background:#ffd27a;color:#1a0733;border-radius:4px 4px 0 0;font-weight:700}
+.p3 .bt{background:rgba(26,7,51,.88);color:#fff;border:2px solid #ffd27a;border-radius:4px}
+.p3 .bt i{border-color:#3de0d0;color:#3de0d0}
+.p3 .bt h2{color:#fff;font-style:italic;text-shadow:3px 3px 0 #ff5fa2}
+.p3 .bs{background:rgba(26,7,51,.72);color:#ffd27a;border:1.5px solid #3de0d0;border-radius:4px}
+.p3 .ch span{background:rgba(26,7,51,.8);color:#fff;border:1.5px solid #ffd27a;border-radius:3px}
+.p3 .note,.p3 .hk2.y,.p3 .hk2.b,.p3 .hk2.p,.p3 .pn.y,.p3 .pn.b,.p3 .pn.p{background:#1a0733;color:#ffd27a;border:2px solid #3de0d0;box-shadow:0 0 22px rgba(61,224,208,.35),0 12px 24px rgba(0,0,0,.5)}
+.p3 .note small,.p3 .hk2 span{color:#3de0d0}
+.p3 .hk2 em{background:#ffd27a;color:#1a0733;border-color:#1a0733}
+.p3 .cap,.p3 .cap span,.p3 .hk{color:#fff;text-shadow:0 1px 3px rgba(26,7,51,.9)}
+.p3 .dd{background:#ffd27a;color:#1a0733}
+.p3 .ph{border:2px solid #ffd27a;border-radius:4px}
+.p3 .dco>p,.p3 .lab{color:#fff}
+.p3 .dco .big p,.p3 .dco .big b{color:#fff;text-shadow:3px 3px 0 #1a0733}
+.p3 .bar{color:#fff}.p3 .bar i{background:#1a0733}.p3 .bar.k i{background:#3de0d0}
+.p3 .cc{background:rgba(26,7,51,.85);border-color:#ffd27a;color:#fff;border-radius:4px}.p3 .cc b{color:#ffd27a}.p3 .cc small{color:#3de0d0}
+.p3 .fg div{background:rgba(26,7,51,.85);color:#fff;border-color:#ffd27a;border-radius:4px}.p3 .fg b{color:#ffd27a}.p3 .fg small{color:#fff}
+.p3 .pg a{background:#1a0733;border:1.5px solid #ffd27a;border-radius:4px}.p3 .pg a:hover{background:#ff5fa2;color:#1a0733}
+.p3 .pod h2,.p3 .secT{color:#fff;font-style:italic;text-shadow:3px 3px 0 #ff5fa2}
+
+
+.tk-list .soon{color:#e0c070}.tk-list .sub{display:block;margin-top:3px;font-size:12px;color:#a8a49c;letter-spacing:.01em}
+.why{max-width:520px;margin:0 auto;padding:0 24px 28px}
+.whyc{background:#0c0c0c;border:1px solid rgba(224,192,112,.28);border-radius:16px;padding:22px 24px}
+.whyl{margin:0 0 14px;font:500 12px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e0c070}
+.whyp{margin:0;font:400 16px/1.6 Inter,sans-serif;color:#a8a49c}
+.whyp b{font-weight:700}.whyp .h1c{color:#e0c070}.whyp .h2c{color:#f0d48a}.whyp .h3c{color:#fff}
+.whya{color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;display:inline-flex;gap:10px;align-items:center}
+.whya span{transition:transform .25s}.whya:hover span{transform:translateX(5px)}
+@media(max-width:480px){.whyc{padding:26px 22px}.whyp{font-size:17px}}
+.tkd{margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(224,192,112,.25)}
+.tkdl{margin:0 0 7px;font:500 10px/1 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#e0c070}
+.tkdp{margin:0;font:400 13px/1.55 Inter,sans-serif;color:#a8a49c}
+.tkdp b{font-weight:700}.tkdp .h1c{color:#e0c070}.tkdp .h3c{color:#fff}
+.p4{position:fixed;inset:0;z-index:60;overflow:auto;background:radial-gradient(ellipse at 50% -10%,rgba(224,192,112,.18),rgba(0,0,0,0) 60%),#000;color:#fff;opacity:0;transition:opacity .6s;font-family:Inter,sans-serif}
+.p4[hidden]{display:none}.p4.on{opacity:1}
+.p4 header{background:rgba(5,5,5,.85)}
+.p4hero{max-width:1100px;margin:0 auto;padding:90px 24px 40px;text-align:center}
+.p4who{margin:0 auto 34px;max-width:760px;font:400 11.5px/1.9 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#bdbdbd}
+.p4who b{color:#e0c070;margin:0 .35em}
+.p4hero h1{font:900 clamp(36px,6.2vw,78px)/1.06 'Playfair Display',serif;letter-spacing:-.025em;margin:0 auto;max-width:17ch;text-wrap:balance}
+.p4wrap{max-width:1100px;margin:0 auto;padding:30px 24px 110px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.p4col{border:1.5px solid #e0c070;border-radius:14px;background:linear-gradient(160deg,rgba(60,47,22,.55),rgba(0,0,0,.92));padding:26px 22px 14px;position:relative;box-shadow:0 0 0 4px #000,0 0 0 5px rgba(224,192,112,.3),0 0 40px rgba(224,192,112,.12)}
+.p4tab{position:absolute;top:-15px;left:20px;background:#e0c070;color:#000;border-radius:6px;padding:5px 14px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.p4list{list-style:none;margin:6px 0 0;padding:0}
+.p4list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(224,192,112,.22);font:400 16px/1.45 Inter,sans-serif}
+.p4list li:last-child{border-bottom:0}
+.p4list .p4d{display:block;margin-top:7px;font:300 14px/1.55 Inter,sans-serif;color:#a8a49c}
+.p4list i{flex:none;font:500 12px 'JetBrains Mono',monospace;font-style:normal;color:#e0c070;border:1px solid #9c7f3a;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;margin-top:-2px}
+
+.p4story{max-width:1040px;margin:0 auto;padding:10px 24px 110px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:46px;align-items:start}
+.p4cover{position:sticky;top:96px;margin:0;border-radius:18px;overflow:hidden;border:1.5px solid #e0c070;box-shadow:0 0 0 4px #000,0 0 0 5px rgba(224,192,112,.3),0 0 50px rgba(224,192,112,.14)}
+.p4cover img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%}
+.p4cover:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 62%,rgba(0,0,0,.72))}
+.p4cover figcaption{position:absolute;left:22px;bottom:18px;z-index:1;font:500 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#e0c070}
+.p4q{margin:0 0 26px;font:italic 700 clamp(24px,3.2vw,32px)/1.25 'Playfair Display',Georgia,serif;color:#e0c070}.p4txt p{margin:0 0 20px;font-size:18px;line-height:1.75;color:#cfcbc1}
+.p4txt p b{color:#f4f1ea;font-weight:600}
+.p4txt mark{background:linear-gradient(transparent 58%,rgba(224,192,112,.42) 0);color:#f4f1ea;font-weight:600;padding:0 2px}.p4txt blockquote{margin:26px 0;padding:6px 0 6px 22px;border-left:2px solid #e0c070;font:italic 600 21px/1.5 'Playfair Display',Georgia,serif;color:#f4f1ea}
+.p4txt blockquote small{display:block;margin-top:8px;font:500 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#e0c070}
+.p4more{margin-top:8px}
+.p4more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:1.5px solid #e0c070;border-radius:999px;font:600 14px/1 Inter,sans-serif;color:#e0c070;transition:background .3s,color .3s}
+.p4more summary::-webkit-details-marker{display:none}
+.p4more summary:hover{background:#e0c070;color:#000}
+.p4more[open] summary{margin-bottom:28px}
+.p4more[open] summary i{transform:rotate(90deg)}
+.p4more summary i{font-style:normal;display:inline-block;transition:transform .3s}
+@media(max-width:820px){.p4story{grid-template-columns:1fr;gap:30px}.p4cover{position:relative;top:0}.p4txt p{font-size:17px}}
+.p4f{text-align:center;padding:0 0 40px;color:#777;font-size:12px}
+@media(max-width:820px){.p4wrap{grid-template-columns:1fr}.p4who{letter-spacing:.18em;font-size:10.5px}}
+/* completude */
+.p3 .eng .mini{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.p3 .eng .mini li{border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:3px 8px;font:600 10px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.p3 .dd.g{background:#ffc41f;color:#1a0733;box-shadow:0 0 12px rgba(255,196,31,.8)}
+.p3 .fm{position:absolute;right:8px;top:8px;z-index:2;background:rgba(26,7,51,.85);color:#fff;border-radius:6px;padding:4px 8px;font:600 9.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.p3 .via{font-style:normal;color:#ffd0ea;font-weight:700;margin-left:4px}
+.p3 .dc{font:600 24px Caveat,cursive;color:#fff;text-align:center;margin-top:8px;text-shadow:2px 2px 0 #1a0733}
+.p3 .pod .ok{position:absolute;right:-12px;bottom:46px;z-index:3;width:42px;height:42px;border-radius:50%;background:#2fc16b;color:#fff;font:900 22px/38px Archivo;text-align:center;border:3px solid #fff}
+.p3 .hks-note{background:#1a0733;color:#ffd27a;border:2px solid #3de0d0;padding:14px 18px;font:600 20px/1.25 Caveat,cursive;max-width:360px;margin:0 0 18px auto}
+.p3 .secH{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;margin-bottom:14px}
+.p3 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.p3 .pc{background:rgba(26,7,51,.88);color:#fff;border:1.5px solid #ffd27a;border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.p3 .pc .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 11px 'JetBrains Mono',monospace;color:#ffd0ea}
+.p3 .pc .t i{font:900 14px Archivo,sans-serif;font-style:normal;background:#fff;color:#1a0733;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.p3 .tg{display:inline-block;border-radius:5px;padding:2px 8px;font:700 10.5px Archivo,sans-serif;color:#111}
+.p3 .tg.o{background:#9ee8dd}.p3 .tg.p{background:#b8f0c8}.p3 .tg.h{background:#ffb4a8}
+.p3 .pc code{font:600 11.5px 'JetBrains Mono',monospace;border:1px solid rgba(255,255,255,.45);border-radius:5px;padding:5px 8px;word-break:break-all}
+.p3 .pc .ns{display:flex;gap:14px;flex-wrap:wrap}.p3 .pc .ns div b{display:block;font:900 22px Archivo,sans-serif;color:#ffd27a}.p3 .pc .ns div small{font:500 10.5px Archivo,sans-serif;color:#ddd}
+.p3 .pc .nt{background:#ffe480;color:#1a0733;font:600 17px/1.2 Caveat,cursive;padding:10px 12px;transform:rotate(-.6deg)}
+.p3 .pc h4{margin:2px 0 0;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#3de0d0}
+.p3 .pc ol,.p3 .pc ul{margin:0;padding-left:20px;font:400 12.5px/1.45 Archivo,sans-serif}
+.p3 .pc .go{margin-top:auto;display:inline-block;text-align:center;background:#ffd27a;color:#1a0733;text-decoration:none;font:800 12.5px Archivo,sans-serif;border-radius:4px;padding:9px 12px}
+.p3 .pc .go:hover{background:#ff5fa2}
+.p3 .tbw{overflow-x:auto;margin-top:14px;background:rgba(26,7,51,.88);border:1.5px solid #ffd27a;border-radius:6px}
+.p3 table.tb{width:100%;border-collapse:collapse;min-width:720px;color:#fff;font:500 12.5px Archivo,sans-serif}
+.p3 .tb th{text-align:left;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#3de0d0;padding:12px 14px;border-bottom:1.5px solid #ffd27a}
+.p3 .tb td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.p3 .tb td a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:5px;padding:3px 8px;font:600 11.5px 'JetBrains Mono',monospace;display:inline-block}
+.p3 .tb td a:hover{background:#ff5fa2;color:#1a0733}
+.p3 .tb small{color:#ddd}
+.p3 .src{font:400 12px Archivo,sans-serif;color:#fff;margin-top:12px}
+.p3 .fg.five{grid-template-columns:repeat(5,1fr)}
+.dlg .orig{font:400 12.5px Archivo,sans-serif;opacity:.85;margin:4px 0 0}
+.dlg .tg2{display:inline-flex;border:1.5px solid #ffd27a;border-radius:4px;overflow:hidden;margin:4px 0 8px}
+.dlg .tg2 button{all:unset;cursor:pointer;padding:5px 12px;font:700 12px Archivo,sans-serif;color:#ffd27a}
+.dlg .tg2 button[aria-pressed=true]{background:#ffd27a;color:#1a0733}
+.dlg .rob{all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;background:#ffe480;color:#1a0733;border:2px solid #1a0733;border-radius:6px;padding:12px;font:800 14px Archivo,sans-serif;margin:12px 0 6px}
+.dlg .rot{white-space:pre-line;margin:8px 0 0}
+.dlg .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#1a0733;color:#fff;text-decoration:none;border:1.5px solid #ffd27a;border-radius:6px;padding:14px 16px;font:700 14px Archivo,sans-serif;margin-top:16px}
+.dlg .meta span{font:400 12px Archivo,sans-serif;opacity:.8}
+@media(max-width:900px){.p3 .secH{grid-template-columns:1fr}.p3 .fg.five{grid-template-columns:1fr 1fr}}
+/* GTA VI inspired detail window */
+dialog.dlg{background:linear-gradient(180deg,#2a0f4a 0%,#7a1f6b 28%,#e8457c 52%,#e8603a 78%,#b8352f 100%) fixed;color:#fff;border-radius:6px;border:2px solid #ffd27a;box-shadow:0 0 0 4px #1a0733,0 0 40px rgba(255,90,160,.55),0 30px 80px rgba(0,0,0,.7);max-width:min(520px,94vw)}
+dialog.dlg::backdrop{background:radial-gradient(circle at 50% 100%,rgba(255,110,60,.35),rgba(15,3,35,.9) 70%);backdrop-filter:blur(8px)}
+.dlg .hd{background:rgba(26,7,51,.88);border-bottom:2px solid #ff5fa2;backdrop-filter:blur(6px)}
+.dlg .hd b{font:900 18px Archivo,sans-serif;letter-spacing:.06em;color:#ffd27a;text-shadow:0 0 12px #ff5fa2}
+.dlg .hd span{border:1.5px solid #3de0d0;color:#3de0d0;text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.dlg .hd button{border:1.5px solid #ff5fa2;color:#fff;border-radius:3px}
+.dlg .md video,.dlg .md img{border-radius:4px;border:2px solid #ffd27a;box-shadow:0 0 0 3px #1a0733,0 10px 30px rgba(0,0,0,.5)}
+.dlg .mt div{background:rgba(26,7,51,.72);border:1px solid rgba(255,210,122,.6);border-radius:3px}
+.dlg .mt small{color:#3de0d0}.dlg .mt b{color:#fff}
+.dlg .bd .l{color:#1a0733;font-weight:700;background:#ffd27a;display:inline-block;padding:2px 8px;border-radius:2px}
+.dlg .bd h3{color:#fff;text-transform:uppercase;font-style:italic;text-shadow:3px 3px 0 #1a0733,0 0 18px rgba(255,95,162,.8)}
+.dlg .bd .hkq{background:#1a0733;color:#ffd27a;border-left:5px solid #3de0d0;transform:none;text-shadow:0 0 10px rgba(255,210,122,.45)}
+.dlg .bd p{color:#fff;text-shadow:0 1px 2px rgba(26,7,51,.8)}
+
+/* PRETO · BRANCO · DOURADO */
+.p3{--au:#e0c070;--au2:#f0d48a;--au3:#9c7f3a;background:#000 !important}
+.p3 .board,.p3 .dco,.p3 .fun{background:linear-gradient(180deg,#0b0b0b,#000) !important;border:1.5px solid var(--au) !important;box-shadow:0 0 0 4px #000,0 0 0 5px rgba(224,192,112,.35),0 0 38px rgba(224,192,112,.16) !important;border-radius:14px !important;color:#fff}
+.p3 .tab{background:var(--au) !important;color:#000 !important}
+.p3 .bt{background:#000 !important;border:1.5px solid var(--au) !important;color:#fff !important;border-radius:8px !important}
+.p3 .bt i{border-color:var(--au) !important;color:var(--au) !important}
+.p3 .bt h2,.p3 .pod h2,.p3 .secT{color:#fff !important;text-shadow:none !important;font-style:normal !important}
+.p3 .bs{background:#000 !important;color:var(--au) !important;border:1.5px solid var(--au3) !important;border-radius:8px !important}
+.p3 .ch span{background:#000 !important;color:#fff !important;border:1px solid var(--au3) !important;border-radius:6px !important}
+.p3 .note,.p3 .hk2.y,.p3 .hk2.b,.p3 .hk2.p,.p3 .pn.y,.p3 .pn.b,.p3 .pn.p{background:#0d0b05 !important;color:var(--au2) !important;border:1.5px solid var(--au) !important;box-shadow:0 0 22px rgba(224,192,112,.18),0 12px 24px rgba(0,0,0,.6) !important;border-radius:4px}
+.p3 .note small,.p3 .hk2 span,.p3 .hk2 b small{color:#fff !important}
+.p3 .hk2 b{color:#fff}.p3 .hk2 q{color:var(--au2)}
+.p3 .hk2 em{background:var(--au) !important;color:#000 !important;border-color:#000 !important}
+.p3 .ph,.p3 .pod .row .ph{border:1.5px solid var(--au) !important;border-radius:6px !important}
+.p3 .dd,.p3 .dd.g{background:#000 !important;color:var(--au2) !important;border:1px solid var(--au);box-shadow:none}
+.p3 .dd.g{background:var(--au) !important;color:#000 !important}
+.p3 .fm{background:#000;color:#fff;border:1px solid var(--au3)}
+.p3 .cap,.p3 .hk{color:#fff !important;text-shadow:none !important}.p3 .cap span{color:#aaa !important}
+.p3 .via{color:var(--au) !important}
+.p3 .pod .m{background:var(--au);color:#000;border-color:#000}
+.p3 .pod .ok{background:#fff;color:#000;border-color:var(--au)}
+.p3 .dc{color:var(--au2);text-shadow:none}
+.p3 .dco>p,.p3 .lab{color:#fff !important}
+.p3 .lab{color:var(--au) !important}
+.p3 .dco .big b,.p3 .dco .big p{color:#fff !important;text-shadow:none !important}
+.p3 .dco .big b{color:var(--au) !important}
+.p3 .bar{color:#fff}.p3 .bar i{background:#fff !important}.p3 .bar.k i{background:var(--au) !important}
+.p3 .cc,.p3 .fg div,.p3 .pc,.p3 .tbw{background:#0b0b0b !important;border:1px solid var(--au3) !important;color:#fff !important;border-radius:8px !important}
+.p3 .cc b,.p3 .fg b,.p3 .pc .ns div b{color:var(--au) !important}
+.p3 .cc small,.p3 .pc .t,.p3 .pc h4,.p3 .tb th{color:var(--au) !important}
+.p3 .fg small,.p3 .pc .ns div small,.p3 .tb small{color:#ccc !important}
+.p3 .pc .t i{background:var(--au) !important;color:#000 !important}
+.p3 .tg,.p3 .tg.o,.p3 .tg.p,.p3 .tg.h{background:#000 !important;color:var(--au2) !important;border:1px solid var(--au)}
+.p3 .tg.p{color:#fff !important;border-color:#fff}.p3 .tg.h{color:#bbb !important;border-color:#777}
+.p3 .pc .nt{background:#0d0b05;color:var(--au2);border:1px solid var(--au3);transform:none}
+.p3 .pc .go,.p3 .pg a{background:var(--au) !important;color:#000 !important;border:0 !important;border-radius:6px !important}
+.p3 .pc .go:hover,.p3 .pg a:hover{background:#fff !important}
+.p3 .tb td a{color:#fff;border-color:var(--au3)}.p3 .tb td a:hover{background:var(--au);color:#000}
+.p3 .tb th{border-bottom-color:var(--au) !important}
+.p3 .src{color:#bbb !important}
+.p3 .eng span{background:var(--au) !important;color:#000 !important}
+.p3 .eng .mini li{border-color:var(--au3) !important}
+.p3 .fb{border-color:var(--au) !important}
+.p3 .fb i:nth-child(1){background:#fff !important}.p3 .fb i:nth-child(2){background:var(--au3) !important}.p3 .fb i:nth-child(3){background:var(--au) !important}
+.p3 .stat{border:1px solid var(--au3)}
+.p3 .black,.p3 .stat{background:#0b0b0b !important;color:#fff !important}
+.p3 .stat small,.p3 .stat em{color:#bbb !important}.p3 .stat b{color:var(--au) !important}
+.p3 .black h2{color:var(--au) !important}.p3 .black p{color:#ddd !important}.p3 .black{border:1.5px solid var(--au)}
+.p3 .tag{color:var(--au) !important}
+dialog.dlg{background:#000 !important;color:#fff !important;border:1.5px solid var(--au) !important;border-radius:10px !important;box-shadow:0 0 0 4px #000,0 0 0 5px rgba(224,192,112,.4),0 0 50px rgba(224,192,112,.22) !important}
+dialog.dlg::backdrop{background:rgba(0,0,0,.85) !important}
+.dlg .hd{background:#000 !important;border-bottom:1.5px solid var(--au) !important}
+.dlg .hd b{color:var(--au) !important;text-shadow:none !important}
+.dlg .hd span{border-color:var(--au) !important;color:var(--au2) !important}
+.dlg .hd button{border-color:var(--au) !important;color:var(--au) !important}
+.dlg .md video,.dlg .md img{border:1.5px solid var(--au) !important;box-shadow:none !important}
+.dlg .mt div{background:#0b0b0b !important;border:1px solid var(--au3) !important}
+.dlg .mt small{color:var(--au) !important}.dlg .mt b{color:#fff !important}
+.dlg .bd .l{background:var(--au) !important;color:#000 !important}
+.dlg .bd h3{color:#fff !important;text-shadow:none !important;font-style:normal !important;text-transform:none !important}
+.dlg .bd .hkq{background:#0d0b05 !important;color:var(--au2) !important;border-left:4px solid var(--au) !important;text-shadow:none !important}
+.dlg .bd p{color:#eee !important;text-shadow:none !important}
+.dlg .rob{background:var(--au) !important;color:#000 !important;border-color:var(--au) !important}
+.dlg .tg2{border-color:var(--au) !important}.dlg .tg2 button{color:var(--au) !important}.dlg .tg2 button[aria-pressed=true]{background:var(--au) !important;color:#000 !important}
+.dlg .meta{background:#000 !important;border-color:var(--au) !important;color:#fff !important}
+@media(max-width:560px){.p3 .wrap{padding:0 16px}.p3 .grid{grid-template-columns:repeat(2,1fr)}.p3 .board,.p3 .dco,.p3 .fun{padding:18px}.p3 .eng{grid-template-columns:1fr}.p3 .pod .row{grid-template-columns:repeat(3,1fr);gap:10px}.p3 .bar{grid-template-columns:70px 1fr 74px}.dlg .mt{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.p3,.p3 .ph{transition:none}}
+
+footer{text-align:center;color:var(--mut);font-size:14px;padding:0 24px 50px}
+@media(max-width:820px){.sides{grid-template-columns:1fr}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side,.seal{transition:none}.hint span{animation:none}.side{opacity:1;transform:none}.seal{opacity:1;transform:none}}
+</style></head><body>
+<header><div><span class="brand"><img alt="" src="img/02.png">Thales Osprey</span></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tkt" viewBox="0 0 28 20"><path d="M3 2h22a1 1 0 011 1v4a3 3 0 000 6v4a1 1 0 01-1 1H3a1 1 0 01-1-1v-4a3 3 0 000-6V3a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 4.5v11" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/></symbol>
+<symbol id="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<main>
+<section class="hero">
+<div class="banner" role="img" aria-label="Thales Osprey de terno"></div>
+<img alt="Símbolo Osprey" src="img/02.png">
+<p class="eye">Sem enrolação</p>
+<h1>Só tem 1 opção para você que chegou aqui.</h1>
+<p class="sub">Quem chegou até aqui já sabe o que quer, então vou ser direto: coloquei <b>um ingresso</b> na sua frente. Dentro dele está tudo: quem eu sou, os meus resultados e as ferramentas que uso. Leia com calma e <mark>abra quando quiser aprender Copy à moda antiga</mark>.</p>
+<a class="hint" href="#escolha">Abra o ingresso<span>↓</span></a>
+</section>
+<section class="sides" id="escolha">
+<article class="side tk red"><div class="tk-top"><div class="tk-head"><svg aria-hidden="true"><use href="#tkt"/></svg><span class="tk-tag">Acesso premium ao meu Portfólio</span></div><h2>Ingresso Gol<span class="zl">D</span></h2><p class="tk-sub">Para quem quer entender quem sou e por que você deve me ter ao seu lado.</p><ul class="tk-list"><li><svg aria-hidden="true"><use href="#ck"/></svg><span>Acesso aos meus cases de sucesso.</span></li><li><svg aria-hidden="true"><use href="#ck"/></svg><span><b class="soon">Em breve:</b> As cartas de vendas antigas que me fizeram bater 7 dígitos.</span></li><li><svg aria-hidden="true"><use href="#ck"/></svg><span>Conhecer a minha história.</span></li><li><svg aria-hidden="true"><use href="#ck"/></svg><span>Quais ferramentas de IA eu mais uso.</span></li><li><svg aria-hidden="true"><use href="#ck"/></svg><span>The $1 Billion+ Funnel DTC</span></li><li><svg aria-hidden="true"><use href="#ck"/></svg><span><b class="soon">Em breve:</b> O Código dos 7 <small class="sub">Os pilares invisíveis por trás dos 7 dígitos · Ebook + Audiobook</small></span></li><li><svg aria-hidden="true"><use href="#ck"/></svg><span><b class="soon">Em breve:</b> Frameworks p/ Automações de Recuperações de vendas + Segredos dos Upsells com Scripts.</span></li><li><svg aria-hidden="true"><use href="#ck"/></svg><span><b class="soon">Em breve:</b> Prompts para usar no GPT Pro e no Claude.</span></li></ul><div class="tkd"><p class="tkdl">Por dentro do Gold</p><p class="tkdp">Se o seu foco é <b class="h1c">resultado em Direct Response</b>, aqui você enxerga o processo inteiro: os <b class="h1c">cases</b> que sustentam cada número, as <b class="h1c">cartas de vendas</b> que abriram a porta dos <b class="h1c">7 dígitos</b> e o <b class="h3c">The $1 Billion+ Funnel DTC</b>, a engrenagem por trás de anúncios que ficam meses no ar, com a ajuda de ferramentas de IA e chatbot.</p></div></div><div class="tk-cut"></div><div class="tk-bot"><p class="tk-lab">Conheça quem está por trás dos resultados e as IAs que me fizeram bater 7 dígitos.</p><a class="btn" href="#escolha" data-k="R">Quero ver os resultados</a></div></article>
+</section>
+</main>
+<div class="veil"></div>
+<div class="p2" id="p2" hidden>
+<header><div><span class="brand"><img alt="" src="img/02.png">Thales Osprey</span><a class="pill" href="#" id="p2back">← Voltar</a></div></header>
+<section class="hero2"><div class="logofx" role="img" aria-label="Símbolo Osprey"><canvas></canvas></div><h1>@Thalesosprey</h1><p class="role">Strategist Copywriter</p><p class="role2">O Copy que escreve anúncios à moda antiga</p></section>
+<section class="hub"><p class="hub-eye"><span></span>Dentro do ingresso</p><h2 class="hub-h">Por onde você quer <em>começar</em></h2><p class="hub-sub">O funil, os cases e quem eu sou. Três abas, um só caminho.</p>
+<div class="hub-grid">
+<article class="hub-c"><div class="hub-img hi-mos"><i style="background-image:url(img/03.jpg)"></i><i style="background-image:url(img/04.jpg)"></i><i style="background-image:url(img/05.jpg)"></i><i style="background-image:url(img/06.jpg)"></i></div><div class="hub-b"><p class="hub-lab">Planner · AG1 2026</p><h3>The $1 Billion+ Funnel DTC</h3><div class="hub-chips"><span>60 anúncios</span><span>Vídeo e estático</span><span>Hooks</span><span>Funis</span></div><p class="hub-p">Os <b>60 anúncios que mais rodaram em 2026</b>, organizados por estratégia: os criativos com vídeo, <b>dias no ar</b> e roteiro, os <b>hooks campeões</b> e os funis para onde os anúncios levam.</p><a class="btn" href="#" id="openP3">Abrir o funil</a></div></article>
+<article class="hub-c"><div class="hub-img hi-case"><b>7D</b><small>Direct Response</small></div><div class="hub-b"><p class="hub-lab">Cases · Google Docs</p><h3>Meus Cases</h3><div class="hub-chips"><span>Direct Response</span><span>7 dígitos</span><span>Documentado</span></div><p class="hub-p">Os <b>resultados de Direct Response</b> que eu já entreguei, documentados: cases de sucesso e <b>7 dígitos comprovados</b>, num documento completo.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/1nw44mPyhTsPl1uraw3RifhILyz5G0y1OnhEzfRpG52c/edit?usp=sharing">Ver meus cases</a></div></article>
+<article class="hub-c"><div class="hub-img hi-me" style="background:#000 url(img/07.jpg) 50% 30%/cover"></div><div class="hub-b"><p class="hub-lab">Braço direito</p><h3>Porque você vai querer me ter ao seu lado</h3><div class="hub-chips"><span>Quem eu sou</span><span>Direct Response</span><span>Virada de chave</span></div><p class="hub-p">De um vendedor de <b>Trufas &amp; Espetinho</b> a um dos poucos Copywriters do mercado que escrevem à <b>moda antiga</b> e já trouxeram múltiplos <b>7 dígitos</b>.</p><a class="btn" href="#" id="openP4">Ler a história</a></div></article>
+</div>
+<div class="hub-line" role="separator"></div>
+<div class="hub-more"><p class="hub-eye"><span></span>Além da copy</p><h2 class="hub-h">Eu também <em>automatizo</em> a sua operação</h2><p class="hub-mp">Como <b>profissional autodidata em informática</b>, aprendi sozinho a transformar tarefa repetitiva em processo que roda sem ninguém por trás. Organizo a operação no ClickUp e no Trello e uso o Claude como modelo de <b>pesquisa avançada</b>, buscando lá fora em páginas de notícia, YouTube e tudo o que for útil, para ganhar velocidade e para o seu time gastar menos tempo apagando incêndio e mais tempo <b>gerando dinheiro</b>.</p>
+<div class="hub-tools"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 18.439l3.69-2.828c1.961 2.56 4.044 3.739 6.363 3.739 2.307 0 4.33-1.166 6.203-3.704L22 18.405C19.298 22.065 15.941 24 12.053 24 8.178 24 4.788 22.078 2 18.439zM12.04 6.15l-6.568 5.66-3.036-3.52L12.055 0l9.543 8.296-3.05 3.509z"/></svg><em>ClickUp</em></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"/></svg><em>Trello</em></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><em>Claude</em></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.355 18.538a68.967 68.959 0 0 0 1.858-2.954.81.81 0 0 0-.062-.9c-.516-.685-1.504-2.075-2.042-3.362-.553-1.321-.636-3.375-.64-4.377a1.707 1.707 0 0 0-.358-1.05l-3.198-4.064a3.744 3.744 0 0 1-.076.543c-.106.503-.307 1.004-.536 1.5-.134.29-.29.6-.446.914l-.31.626c-.516 1.068-.997 2.227-1.132 3.59-.124 1.26.046 2.73.815 4.481.128.011.257.025.386.044a6.363 6.363 0 0 1 3.326 1.505c.916.79 1.744 1.922 2.415 3.5zM8.199 22.569c.073.012.146.02.22.02.78.024 2.095.092 3.16.29.87.16 2.593.64 4.01 1.055 1.083.316 2.198-.548 2.355-1.664.114-.814.33-1.735.725-2.58l-.01.005c-.67-1.87-1.522-3.078-2.416-3.849a5.295 5.295 0 0 0-2.778-1.257c-1.54-.216-2.952.19-3.84.45.532 2.218.368 4.829-1.425 7.531zM5.533 9.938c-.023.1-.056.197-.098.29L2.82 16.059a1.602 1.602 0 0 0 .313 1.772l4.116 4.24c2.103-3.101 1.796-6.02.836-8.3-.728-1.73-1.832-3.081-2.55-3.831zM9.32 14.01c.615-.183 1.606-.465 2.745-.534-.683-1.725-.848-3.233-.716-4.577.154-1.552.7-2.847 1.235-3.95.113-.235.223-.454.328-.664.149-.297.288-.577.419-.86.217-.47.379-.885.46-1.27.08-.38.08-.72-.014-1.043-.095-.325-.297-.675-.68-1.06a1.6 1.6 0 0 0-1.475.36l-4.95 4.452a1.602 1.602 0 0 0-.513.952l-.427 2.83c.672.59 2.328 2.316 3.335 4.711.09.21.175.43.253.653z"/></svg><em>Obsidian</em></span></div></div>
+
+<div class="hub-res"><p class="hub-eye"><span></span>Provas dos resultados</p><h2 class="hub-h">Quanto Copy + ferramentas <em>já me gerou</em></h2><p class="hub-mp">Organização de copy, processo e ferramentas não é teoria. Estes são os números direto do <b>gerenciador de anúncios</b>.</p>
+<div class="res-grid">
+<figure class="res-c big"><img src="img/08.jpg" alt="Receita total 692.415 dólares, lucro 113.350 dólares" loading="lazy"><figcaption><b>$692.415 de receita</b><span>Lucro $113.350,64</span></figcaption></figure>
+<figure class="res-c"><img src="img/09.jpg" alt="Receita total 589.910 dólares, lucro 41.905 dólares" loading="lazy"><figcaption><b>$589.910 de receita</b><span>Lucro $41.905,63</span></figcaption></figure>
+<figure class="res-c"><img src="img/10.jpg" alt="Receita 21.070 dólares, lucro 6.716 dólares" loading="lazy"><figcaption><b>$21.070 de receita</b><span>Lucro $6.716,16</span></figcaption></figure>
+</div><a class="res-doc" href="https://docs.google.com/document/d/1K5SQX6dhbk77chL5tTuuMfi0VSilekLriQOe_azvTgU/edit?usp=sharing" target="_blank" rel="noopener"><div><b>As Copys que venderam</b><small>Precisa pedir permissão para ter acesso.</small></div><em>Abrir documento ↗</em></a></div>
+<div class="logo-div" role="separator"><i></i><canvas class="gl" width="256" height="256"></canvas><i></i></div>
+<div class="hub-st"><p class="hub-eye"><span></span>Próximo capítulo</p><h2 class="hub-h">Gestão da minha <em>startup</em></h2><p class="st-sub">Organizando operações</p><p class="hub-mp">Tudo o que aprendi vendendo com copy, organizando operação e automatizando processo está indo para um lugar só: a <b>BVR Corporation</b>. Aqui eu deixo de ser só quem escreve o anúncio e passo a <b>desenhar e gerir o negócio inteiro</b>.</p>
+<div class="st-grid"><div class="st-logo"><canvas class="gl" width="256" height="256"></canvas></div>
+<ol class="st-road"><li><i>01</i><div><b>Ideia e tese<em>Em andamento</em></b><span>Eu parto do que já provou vender. Estudo os 60 anúncios que mais rodaram da AG1 em 2026, separados por criativo, hook e funil, para entender por que aquela oferta escala e construir a tese da BVR em cima de padrões reais, não de achismo.</span></div></li><li><i>02</i><div><b>Validação</b><span>Testo a oferta com anúncios e páginas em pequenos orçamentos, usando Ads e Micro-lead. Hook, criativo e funil são testados um a um, e os números decidem o que segue, o que se ajusta e o que morre.</span></div></li><li><i>03</i><div><b>Operação no automático</b><span>ClickUp e Trello organizam cada etapa, o Claude faz a pesquisa avançada e as tarefas repetitivas rodam sem ninguém por trás. O time deixa de apagar incêndio e passa a gastar o tempo no que gera dinheiro.</span></div></li><li><i>04</i><div><b>Escala</b><span>A BVR nasce com a ambição de ser quase uma Empiricus da vida: uma marca de vendas e conteúdo com audiência de mais de 1 milhão de seguidores no Instagram, com a copy como motor de aquisição, e time e produto crescendo juntos.</span></div></li></ol></div></div>
+<div class="hub-lang"><p class="hub-eye"><span></span>Idiomas</p><h2 class="hub-h">As línguas que eu escrevo ou vou escrever <em>copy</em></h2>
+<div class="lang-grid"><article class="lang-c"><div class="lang-f"><img src="img/11.jpg" alt="" loading="lazy"></div><div class="lang-b"><h3>Inglês<em>Nível básico</em></h3><p>Durante um bom tempo joguei videogame no PS2 e comecei a aprender o inglês básico lá. Hoje estou em uma mentoria com uma gringa.</p></div></article><article class="lang-c"><div class="lang-f"><img src="img/12.jpg" alt="" loading="lazy"></div><div class="lang-b"><h3>Francês<em>Aprendendo</em></h3><p>Enquanto estudava inglês jogando videogame, curti bastante jogos como Battlefield 1 e V e me interessei pela língua Francesa. Afinal, a França foi um dos principais palcos da Primeira e da Segunda Guerra.</p></div></article><article class="lang-c"><div class="lang-f"><img src="img/13.jpg" alt="" loading="lazy"></div><div class="lang-b"><h3>Português<em>Nativa</em></h3><p>Língua nativa.</p></div></article><article class="lang-c"><div class="lang-f"><img src="img/14.jpg" alt="" loading="lazy"></div><div class="lang-b"><h3>Russo<em>Aprendendo</em></h3><p>Sempre curti a Bielorrússia e a Rússia, tanto pelo estilo de vida quanto, principalmente, pelo clima, o frio.</p></div></article><article class="lang-c"><div class="lang-f"><img src="img/15.jpg" alt="" loading="lazy"></div><div class="lang-b"><h3>Espanhol<em>Aprendendo</em></h3><p>Me interessei por essa língua por ela ser irmã da língua Portuguesa.</p></div></article></div></div>
+<div class="hub-mt"><p class="hub-eye"><span></span>Mentorias</p><h2 class="hub-h">Com quem eu <em>aprendi Copy</em></h2><p class="hub-mp">Para chegar ao próximo nível, andei com quem já tinha chegado. Nunca economizei em mentoria que fosse me entregar o que eu precisava.</p><div class="mt-grid"><article class="mt-c"><div class="mt-top"><h3>Amanda Khayat</h3><span>Mentoria</span></div><p>Onde conheci o Direct Response e o método Twenty Five.</p><div class="mt-t"><i class="">Direct Response</i><i class="w">Copywriting</i></div></article><article class="mt-c"><div class="mt-top"><h3>Tiago Filemon</h3><span>Mentoria</span></div><p>Direct Response, e as cartas de vendas de Stefan Georgi e de outros grandes copywriters, como Gary Halbert e Clayton Makepeace.</p><div class="mt-t"><i class="">Direct Response</i><i class="w">Copywriting</i><i class="w">Mentalidade</i></div></article><article class="mt-c"><div class="mt-top"><h3>Marcelo Braggion</h3><span>Mentoria</span></div><p>Quem me apresentou à copy. Com ele aprendi o sistema Ophio e a copy aplicada a lançamentos.</p><div class="mt-t"><i class="">Copywriting</i><i class="w">Storytelling</i><i class="w">Lançamento</i></div></article><article class="mt-c"><div class="mt-top"><h3>Bárbara Torres</h3><span>Mentoria</span></div><p>Influenciadora de criação de conteúdo para Instagram.</p><div class="mt-t"><i class="">Conteúdo</i><i class="w">Instagram</i></div></article><article class="mt-c"><div class="mt-top"><h3>Vittor Andrad</h3><span>Mentoria</span></div><p>Aprendi o processo das 7 alavancas para aplicar em ads e o modelo de criação de Micro-lead, Lead e imagens.</p><div class="mt-t"><i class="">Copywriting</i><i class="w">Story</i><i class="w">Mentalidade</i></div></article></div></div>
+
+</section>
+<section class="ct"><p class="ct-eye">Bora fazer negócios juntos?</p><h2>Me chama, que eu respondo com <em>resultado</em>.</h2><div class="ct-row"><a href="https://www.instagram.com/thalesosprey/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>@Thalesosprey</a><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Cabo / PE</span></div><div class="ct-foot"><canvas class="gl" width="96" height="96"></canvas>© 2026 Thales Osprey · Strategist Copywriter</div></section>
+</div>
+
+<section class="ct"><p class="ct-eye">Bora fazer negócios juntos?</p><h2>Me chama, que eu respondo com <em>resultado</em>.</h2><div class="ct-row"><a href="https://www.instagram.com/thalesosprey/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>@Thalesosprey</a><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Cabo / PE</span></div><div class="ct-foot"><canvas class="gl" width="96" height="96"></canvas>© 2026 Thales Osprey · Strategist Copywriter</div></section>
+<div class="p4" id="p4" hidden>
+<header><div><span class="brand"><img alt="" src="img/02.png">Thales Osprey</span><a class="pill" href="#" id="p4back">← Voltar</a></div></header>
+<section class="p4hero"><p class="p4who">Thales Osprey <b>·</b> Strategist Copywriter <b>·</b> Direct Response</p><h1>Se ele é de uma classe média, por que quer mais?</h1></section>
+<section class="p4story"><figure class="p4cover"><img src="img/07.jpg" alt="Thales Osprey" loading="lazy"><figcaption>Thales Osprey</figcaption></figure>
+<div class="p4txt">
+<p>Tenho <b>20 anos</b>. Nasci em São Paulo, cresci no litoral, na Baixada Santista (em Cubatão), e hoje estou em <b>Pernambuco</b>. Estou no mercado digital desde os <b>14</b>. Nunca passei fome, e por isso aprendi cedo que quem tem tudo na mão carrega a obrigação de fazer o dobro.</p>
+<p>Aos 17, conheci o <b>dropshipping</b> pelo Iagor Gonçalves. Vendia espetinho das 14h às 22h30 e, com esse dinheiro, abri a loja Blue Lilo, que vendeu <b>mais de R$ 20 mil no Brasil</b>.</p>
+<p>Até conhecer o <b>Direct Response</b>. Entrei na mentoria da Amanda Khayat, aprendi com o Tiago Filemon e decidi focar tudo nisso, porque quem quer ser dos melhores precisa aprender com os melhores.</p>
+<details class="p4more"><summary><i>▸</i> Clica aqui para ver a história completa</summary>
+<p>Fui prestando serviços para diversas operações, entre elas de <b>DTC</b>. Ao todo foram <b>US$ 5.447.000 em Ads</b> e <b>US$ 3.334.000 em ML</b> (Micro-lead).</p>
+<p>No meio do meu percurso, enquanto eu gerava esse resultado, a ideia de viagens e carros foi ficando um pouco distante para mim. O meu real objetivo sempre foi <b>transbordar a minha vida na vida dos empresários</b> através dos meus resultados.</p>
+<p>Sério, mesmo gerando esse resultado, eu sentia que faltava mais permissão vinda de mim. Me sentia travado pelas minhas próprias crenças. Até que vi um vídeo de 18 minutos do Filemon, e ele pediu, do nada, para abrir a Bíblia em Provérbios 18. Li do início ao fim, e foi quando parei neste versículo, que escolhi como a virada de chave:</p>
+<blockquote>“A língua tem poder sobre a vida e sobre a morte; os que gostam de usá-la comerão do seu fruto.”<small>Provérbios 18:21</small></blockquote>
+<p>No dia <b>17/12/2026</b>, às <b>23:38</b>, eu tomei a decisão de <b>gerar mais milhões para empresários</b>.</p>
+<p><b>Essa é a minha história.</b></p>
+<p>Desde a infância eu sempre fui vendedor. Aos 9 anos vendia trufas na escola, depois passei a vender espetinho e conversei com empresários que chegavam lá. No início deste ano, aos 19, decidi largar a escola para ir de vez para o Direct Response e ter sucesso no digital.</p>
+<p>Eu não saí da escola à toa, saí para <b>ficar rico</b>. E sei que a melhor forma de ficar rico é fazer você ficar rico. Por isso vou gerar muito valor na sua empresa: você vai ganhar milhões e eu vou ganhar uma parte disso. É por isso que sou a pessoa certa para trabalhar com você, e <b>por isso você deve me contratar</b>.</p>
+<p>Eu desejo ser um dos grandes copywriters do Brasil, não só em resultados, porque <mark>pessoas valem mais do que dígitos</mark>, mas em <mark>transformar mentalidades</mark>, tanto pelas minhas palavras persuasivas quanto pelas minhas pregações do evangelho. Desejo ser o seu <mark>Copy Chief e CMO</mark>, gerindo diversos projetos e pessoas como um <mark>maestro</mark>, e, ao mesmo tempo em que você cresce, eu também cresço.</p>
+<p>Afinal, todo empresário inteligente sabe que <mark>não existe ativo melhor do que aquele que tem fome real de escala, de cash e de crescimento a longo prazo</mark>.</p>
+</details>
+</div></section>
+<footer class="p4f">© Thales Osprey</footer>
+</div>
+<div class="p3" id="p3" hidden>
+<header><div><span class="brand"><img alt="" src="img/02.png">Thales Osprey</span><a class="pill" href="#" id="p3back">← Voltar</a></div></header>
+<nav class="nav" aria-label="Seções do quadro"><div class="wrap"><a href="#como">Como usar</a><a href="#podio">Pódio</a><a href="#s-cel">Celebridade</a><a href="#s-cre">Creators</a><a href="#s-med">Médico</a><a href="#s-dep">Depoimento</a><a href="#s-atl">Atletas</a><a href="#s-pro">Prova</a><a href="#s-ofe">Oferta</a><a href="#s-lan">Lançamentos</a><a href="#s-dco">DCO</a><a href="#s-hooks">Hooks</a><a href="#s-funis">Funis</a></div></nav>
+<section class="wrap top"><div><h1 class="mc">The $1 Billion+ Funnel DTC</h1><p class="tag">AG1 · os 60 anúncios que mais rodaram em 2026</p>
+<div class="eng"><div><b>Celebridade</b><span style="background:#ffec9e">Hugh Jackman</span><ul class="mini"><li>14 cortes</li><li>15–30 s</li><li>1 benefício por vídeo</li></ul></div><div><b>Creators</b><span style="background:#ffd3e2">Conta do creator</span><ul class="mini"><li>59 criativos</li><li>rosto comum</li><li>cupom pessoal</li></ul></div><div><b>Oferta</b><span style="background:#ffd0cb">Kit de boas-vindas</span><ul class="mini"><li>4 moedas</li><li>brinde muda</li><li>estático campeão</li></ul></div></div>
+<div class="stats"><div class="stat"><small>anúncios estreados em 2026</small><b>~6.600</b><em>Biblioteca de Anúncios da Meta, até 14/10</em></div><div class="stat"><small>deles em vídeo</small><b>~2.000</b><em>o resto: estático, carrossel e DCO</em></div><div class="stat"><small>os que mais rodaram, neste quadro</small><b>60</b><em>40 vídeos + 20 estáticos</em></div><div class="stat"><small>dias no ar do campeão de 2026</small><b>219</b><em>e segue rodando</em></div></div>
+<div class="black"><h2>Uma colher. Um produto. Três motores de criativo.</h2><p>Em 2026 a máquina de anúncios da AG1 roda sobre três apostas ao mesmo tempo: um rosto famoso cortado em dezenas de esquetes, um exército de creators anunciando pela própria conta e uma oferta que só muda de moeda de um país para o outro. Foram cerca de 6.600 anúncios estreados em 2026. Este quadro separa os 60 que mais tempo ficaram no ar — o melhor sinal público de que um anúncio está pagando a conta — e mostra para quais páginas eles levam.</p></div></div>
+<aside class="how" id="como"><h3>Como usar este quadro</h3><div class="pn y">Role a página para andar pelo quadro e use o menu do topo para pular de seção.</div><div class="pn b">Passe o mouse num vídeo para ver o preview. Clique para abrir o roteiro traduzido.</div><div class="pn p">O número de dias é o tempo que o anúncio ficou no ar. Ninguém mantém por meses um anúncio que não paga.</div><div class="pn y">Tempo no ar é sinal, não placar: a Meta não divulga vendas nem custo de ninguém.</div></aside></section>
+<main id="p3body"></main>
+<footer>© Thales Osprey</footer>
+</div>
+<dialog class="dlg" id="dlg" aria-label="Detalhe do anúncio"></dialog>
+<script>
+/* Todas as imagens e vídeos do site, embutidos neste arquivo (base64) */
+var MEDIA={};
+var _mc={};function M(u){if(_mc[u])return _mc[u];var b=MEDIA[u];if(!b)return u;var t=/\.mp4$/.test(u)?"video/mp4":"image/jpeg",bin=atob(b),n=bin.length,a=new Uint8Array(n),i;for(i=0;i<n;i++)a[i]=bin.charCodeAt(i);return _mc[u]=URL.createObjectURL(new Blob([a],{type:t}))}
+</script>
+<script>
+var r=document.documentElement;
+function hd(){r.style.setProperty('--hd',Math.min(.96,.35+scrollY/500))}
+addEventListener('scroll',hd,{passive:true});hd();
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.25});
+document.querySelectorAll('.side').forEach(function(s){io.observe(s)});
+var HREF={R:'',B:''};
+var veil=document.querySelector('.veil'),busy=false;
+function unfocus(){document.body.classList.remove('focus');document.querySelectorAll('.sel').forEach(function(s){s.classList.remove('sel')})}
+function focusT(t){document.body.classList.add('focus');t.classList.add('sel');t.scrollIntoView({behavior:'smooth',block:'center'})}
+veil.onclick=function(){if(!busy)unfocus()};
+function cy(){document.querySelectorAll('.tk').forEach(function(t){t.style.setProperty('--cy',(t.querySelector('.tk-cut').offsetTop+.5)+'px')})}
+cy();addEventListener('resize',cy);if(document.fonts)document.fonts.ready.then(cy);
+function hole(sp){var cs=getComputedStyle(sp),c=document.createElement('canvas'),N=240,x,i,p,q;c.width=c.height=N;x=c.getContext('2d');x.font=cs.fontWeight+' 120px '+cs.fontFamily;x.textBaseline='alphabetic';x.fillText(sp.textContent,50,160);
+var m=x.measureText(sp.textContent),d=x.getImageData(0,0,N,N).data,s=new Uint8Array(N*N),k=[0];s[0]=1;
+while(k.length){i=k.pop();p=i%N;q=(i/N)|0;[[p+1,q],[p-1,q],[p,q+1],[p,q-1]].forEach(function(a){var j=a[1]*N+a[0];if(a[0]>=0&&a[1]>=0&&a[0]<N&&a[1]<N&&!s[j]&&d[j*4+3]<128){s[j]=1;k.push(j)}})}
+var n=0,sx=0,sy=0,x0=N,x1=0,y0=N,y1=0;for(i=0;i<N*N;i++)if(!s[i]&&d[i*4+3]<128){p=i%N;q=(i/N)|0;n++;sx+=p;sy+=q;x0=Math.min(x0,p);x1=Math.max(x1,p);y0=Math.min(y0,q);y1=Math.max(y1,q)}
+var r=sp.getBoundingClientRect(),f=parseFloat(cs.fontSize)/120,asc=(m.fontBoundingBoxAscent||120)*f;
+if(!n)return{x:r.left+r.width/2,y:r.top+r.height/2,w:8,h:16};
+return{x:r.left+(sx/n-50)*f,y:r.top+asc+(sy/n-160)*f,w:(x1-x0)*f,h:(y1-y0)*f}}
+function tear(t){if(busy)return;busy=true;focusT(t);
+var r=t.getBoundingClientRect(),W=r.width,H=r.height,Y=t.querySelector('.tk-cut').offsetTop+1,P=[],i,k=t.classList.contains('red')?'R':'B';
+for(i=0;i<=24;i++)P.push([W*i/24,Y+(i%2?4:-3)+((i*7)%5-2)]);
+var pt=function(a){return a[0]+'px '+a[1]+'px'},up='polygon(-60px -60px,'+(W+60)+'px -60px,'+(W+60)+'px '+P[24][1]+'px,'+P.slice().reverse().map(pt).join(',')+',-60px '+P[0][1]+'px)',dn='polygon(-60px '+P[0][1]+'px,'+P.map(pt).join(',')+','+(W+60)+'px '+P[24][1]+'px,'+(W+60)+'px '+(H+60)+'px,-60px '+(H+60)+'px)';
+var a=t.cloneNode(true),b=t.cloneNode(true);
+[a,b].forEach(function(e){e.classList.remove('sel');e.classList.add('clone');e.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+W+'px;height:'+H+'px;--cy:'+t.style.getPropertyValue('--cy')});
+a.style.clipPath=up;b.style.clipPath=dn;document.body.append(a,b);t.style.visibility='hidden';
+var h=hole(a.querySelector('.zl'));a.style.transformOrigin=(h.x-r.left)+'px '+(h.y-r.top)+'px';
+var T=-34,dx=innerWidth/2-h.x,dy=innerHeight/2-h.y,S=Math.max(innerWidth/h.w,innerHeight/h.h)*1.1,tr=function(x,y,g,s){return'translate('+x+'px,'+y+'px) rotate('+g+'deg) scale('+s+')'},sp={duration:420,easing:'cubic-bezier(.2,1.5,.4,1)',fill:'forwards'};
+a.animate([{transform:tr(0,0,0,1)},{transform:tr(0,T,-2.5,1)}],sp);b.animate([{transform:tr(0,0,0,1)},{transform:tr(0,36,2,1)}],sp);
+setTimeout(function(){
+b.animate([{transform:tr(0,36,2,1),opacity:1},{transform:tr(0,320,8,1),opacity:0}],{duration:900,easing:'ease-in',fill:'forwards'});
+a.animate([{transform:tr(0,T,-2.5,1)},{transform:tr(dx*.25,dy*.25+T*.75,-1.5,2.5)},{transform:tr(dx*.55,dy*.55,-.5,8)},{transform:tr(dx*.85,dy*.85,0,40)},{transform:tr(dx,dy,0,S)}],{duration:1700,easing:'cubic-bezier(.5,0,.85,.45)',fill:'forwards'});
+var f=document.createElement('div');f.className='fade';f.style.background=k=='R'?'#241b09':'#000';document.body.append(f);
+f.animate([{opacity:0},{opacity:1}],{duration:500,delay:1200,fill:'forwards'});
+setTimeout(function(){if(HREF[k]){location.href=HREF[k];return}
+if(k=='R')openP2();
+f.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});a.remove();b.remove();t.style.visibility='';unfocus();setTimeout(function(){f.remove();busy=false},520)},2500)},520)}
+var p2=document.getElementById('p2');
+function openP2(){p2.hidden=false;document.body.classList.add('p2open');void p2.offsetWidth;cy();p2.scrollTop=0;p2.classList.add('on')}
+document.getElementById('p2back').onclick=function(e){e.preventDefault();p2.classList.remove('on');document.body.classList.remove('p2open');setTimeout(function(){p2.hidden=true},700)};
+document.querySelectorAll('.side.tk').forEach(function(t){var last=0;t.addEventListener('click',function(e){if(busy)return;if(e.target.closest('.btn')){e.preventDefault();tear(t);return}var n=Date.now();if(n-last<450){last=0;tear(t)}else{last=n;focusT(t)}})});
+</script><script>
+var SEC={
+cel:{k:'01',nm:'A aposta de 2026: Hugh Jackman',sub:'1 rosto · 14 cortes',chips:['14 criativos','média 135 dias','14 vídeos'],c:'#fff7d6',b:'#ecd36e',p:'#ffec9e',tag:'Celebridade',note:'A AG1 não fez “um comercial com o Hugh Jackman”. Fez um banco de esquetes de 15 a 30 segundos, cada uma com um benefício diferente — intestino, imunidade, lacunas de nutrientes, qualidade. A celebridade é o formato fixo; o benefício é a variável que está sendo testada.'},
+cre:{k:'02',nm:'Creators & UGC',sub:'Rodando pela conta do creator',chips:['10 criativos','média 128 dias','8 vídeos','2 estáticos'],c:'#ffe9f0',b:'#f0a3bd',p:'#ffd3e2',tag:'Creators',note:'Esses anúncios não saem da página da AG1 — saem da conta do próprio creator. Chegam no feed com cara de post orgânico: rosto comum, rotina real, cupom pessoal. Entre os 187 criativos fechados de 2026 com mais tempo no ar, 59 rodaram assim.'},
+med:{k:'03',nm:'Autoridade médica',sub:'Dr. Rangan Chatterjee',chips:['4 criativos','média 98 dias','4 vídeos'],c:'#e8f2ff',b:'#8fbdf0',p:'#d5e8ff',tag:'Médico',note:'O médico não vende o produto — ele valida a dor. O gancho é a pergunta que o paciente faz no consultório: “estou fazendo tudo certo, por que sinto que falta alguma coisa?”. Quatro cortes do mesmo depoimento, todos acima de 90 dias.'},
+dep:{k:'04',nm:'Depoimento & Rotina',sub:'Primeira pessoa · página da marca',chips:['8 criativos','média 119 dias'],c:'#e5f7ee',b:'#86cba4',p:'#c9eddb',tag:'Depoimento',note:'Depoimento curto, voz de cliente, rodando pela página da marca. O mesmo roteiro — “tomo há uns quatro anos” — aparece em quatro cortes diferentes. E é também um dos hooks mais duradouros do painel: 129 dias, 8 variações.'},
+atl:{k:'05',nm:'Atletas & entretenimento',sub:'Esportistas na página da marca',chips:['3 criativos'],c:'#ffefe0',b:'#efb184',p:'#ffdcbc',tag:'Atletas',note:''},
+pro:{k:'06',nm:'Ciência & Prova',sub:'Clinicamente comprovado',chips:['7 criativos','média 138 dias','1 vídeo','6 estáticos'],c:'#f1ecff',b:'#b4a0ee',p:'#e2d8ff',tag:'Prova',note:'Quando a marca fala sozinha, ela fala de ciência: “clinicamente comprovado”, “15+ anos”, “mais de 50 versões da fórmula”. E ataca a categoria inteira sem citar ninguém: “todo mundo está fazendo o negócio verde agora”.'},
+ofe:{k:'07',nm:'Oferta & Kit de Boas-Vindas',sub:'A mesma oferta em 4 moedas',chips:['8 criativos','média 122 dias'],c:'#ffe8e6',b:'#ef8f87',p:'#ffd0cb',tag:'Oferta',note:'Os estáticos que mais duram são de oferta. O Kit de Boas-Vindas aparece em oito peças — e muda de país para país: dólar, euro, dólar de Singapura. A oferta é a mesma; a moeda e o brinde são a variável testada.'},
+lan:{k:'08',nm:'Varejo & novos produtos',sub:'AG1 Pro · AGZ · Target',chips:['6 criativos','média 122 dias'],c:'#e4f8f4',b:'#7fcfc1',p:'#c8efe8',tag:'Lançamentos',note:'2026 é o ano em que a marca de um produto só virou catálogo: AG1 Pro, AGZ para o sono, Next Gen — e entrou na Target. Cada lançamento ganhou criativo próprio, e a prateleira física virou argumento de anúncio digital.'}
+};
+var ORDER=['cel','cre','med','dep','atl','pro','ofe','lan'];
+var B='Página da marca';
+function A(n,sec,o){o.n=n;o.sec=sec;if(!o.adv)o.adv=B;return o}
+var ADS=[
+A('08','cel',{f:'v01',d:178,dt:'19/04/2026',du:'15s',hl:'A escolha de Hugh Jackman',hk:'Eu digo pros meus vizinhos: você não precisa de cápsula pra isso, pó pra aquilo…',cp:'Há mais de cinco anos, Hugh Jackman confia no AG1 como parte da rotina matinal. Por quê? Porque constância importa. Vitaminas, minerais, bactérias boas e ingredientes de alimentos integrais numa colher simples — feito para apoiar sua nutrição de base.'}),
+A('09','cel',{f:'v13',d:173,dt:'24/04/2026',du:'15s',hl:'Pensamentos matinais com Hugh Jackman',hk:'Hmm. Desde que comecei a tomar isso, não fico mais tão inchado!',cp:'Uma colher diária de AG1 apoia a saúde intestinal.'}),
+A('11','cel',{f:'v09',d:149,dt:'24/04/2026',du:'15s',hl:'Pensamentos matinais com Hugh Jackman',hk:'Hmm, mais de 75 ingredientes com qualidade testada.',cp:'O AG1 passa por testes rigorosos de qualidade e é verificado por terceiros.'}),
+A('12','cel',{f:'v30',d:143,dt:'13/04/2026',du:'30s',hl:'Para Hugh Jackman, AG1 é óbvio',hk:'Pensa em tudo o que o AG1 substitui — é óbvio.',cp:'Uma colher. Mais de 75 ingredientes de alta qualidade, incluindo pré e probióticos, multivitamínico, superalimentos e verdes.'}),
+A('13','cel',{f:'v17',d:143,dt:'13/04/2026',du:'30s',hl:'Para Hugh Jackman, AG1 é óbvio',hk:'Pensa em tudo o que o AG1 substitui — é óbvio.',cp:'Uma colher. Mais de 75 ingredientes de alta qualidade, incluindo pré e probióticos, multivitamínico, superalimentos e verdes.'}),
+A('14','cel',{f:'v20',d:142,dt:'01/05/2026',du:'15s',hl:'Pensamentos matinais com Hugh Jackman',hk:'O AG1 apoia minha imunidade — tipo um guarda-costas, só que por dentro.',cp:'O AG1 tem vitaminas e antioxidantes que apoiam a imunidade.'}),
+A('15','cel',{f:'v06',d:140,dt:'03/05/2026',du:'15s',hl:'Pensamentos matinais com Hugh Jackman',hk:'Até dietas saudáveis têm lacunas de nutrientes.',cp:'O AG1 Next Gen é clinicamente comprovado para preencher lacunas comuns de nutrientes.'}),
+A('24','cel',{f:'v15',d:130,dt:'13/05/2026',du:'15s',hl:'Pensamentos matinais com Hugh Jackman',hk:'Até dietas saudáveis têm lacunas de nutrientes.',cp:'O AG1 Next Gen é clinicamente comprovado para preencher lacunas comuns de nutrientes.'}),
+A('25','cel',{f:'v08',d:129,dt:'27/04/2026',du:'15s',hl:'Para Hugh Jackman, AG1 é óbvio',hk:'Eu digo pros meus vizinhos: você não precisa de cápsula pra isso, pó pra aquilo…',cp:'Uma colher. Mais de 75 ingredientes de alta qualidade, incluindo pré e probióticos, multivitamínico, superalimentos e verdes.'}),
+A('28','cel',{f:'v07',d:125,dt:'11/06/2026',du:'8s',hl:'A escolha de Hugh Jackman',hk:'A escolha de Hugh Jackman',cp:'Há mais de cinco anos, Hugh Jackman confia no AG1 como parte da rotina matinal. Por quê? Porque constância importa. Vitaminas, minerais, bactérias boas e ingredientes de alimentos integrais numa colher simples — feito para apoiar sua nutrição de base.'}),
+A('29','cel',{f:'v30',d:123,dt:'13/06/2026',du:'30s',hl:'Para Hugh Jackman, AG1 é óbvio',hk:'Pensa em tudo o que o AG1 substitui — é óbvio.',cp:'Uma colher. Mais de 75 ingredientes de alta qualidade, incluindo pré e probióticos, multivitamínico, superalimentos e verdes.'}),
+A('35','cel',{f:'v19',d:115,dt:'21/06/2026',du:'30s',hl:'A escolha de Hugh Jackman',hk:'Pensa em tudo o que o AG1 substitui — é óbvio.',cp:'Há mais de cinco anos, Hugh Jackman confia no AG1 como parte da rotina matinal. Por quê? Porque constância importa. Vitaminas, minerais, bactérias boas e ingredientes de alimentos integrais numa colher simples — feito para apoiar sua nutrição de base.'}),
+A('45','cel',{f:'v25',d:104,dt:'02/07/2026',du:'15s',hl:'O segredo de Hugh Jackman? AG1.',hk:'O AG1 tem pré e probióticos, vitaminas e minerais… é o pacote completo!',cp:'Desde 2021, o AG1 é o ritual matinal com que Hugh Jackman começa o dia.'}),
+A('48','cel',{f:'v36',d:108,du:'15s',hk:'Eu digo pros meus vizinhos: você não precisa de cápsula pra isso, pó pra aquilo…'}),
+A('01','cre',{f:'v28',d:219,dt:'09/03/2026',du:'47s',adv:'Karalea Pior',hl:'Meu drink de saúde diário favorito ✅',hk:'Eu sempre me sinto motivada no começo do ano, mas não sei o que está acontecendo com 2026…',cp:'Desde que comecei o AG1 Next Gen, minha energia e minha rotina subiram de nível. Uma colher de manhã me dá mais de 75 vitaminas, minerais e nutrientes, pensados para absorção real. Substituí: ✅ pré e probióticos ✅ multivitamínico ✅ vitamina C ✅ superverdes ✅ complexo B. Na assinatura você ganha: ✔ Kit de Boas-Vindas ✔ 3 sachês de viagem ✔ frasco de D3+K2.'}),
+A('02','cre',{f:'v22',d:201,dt:'27/03/2026',du:'29s',adv:'Wade and Dani',hl:'Apoio para a saúde do corpo inteiro',hk:'As pessoas acham que a parte mais difícil de viajar muito são as estradas longas…',cp:'A maioria dos multivitamínicos deixa a desejar. O AG1 reúne mais de 75 nutrientes biodisponíveis — vitaminas, minerais e probióticos — numa colher diária para apoiar a saúde do corpo inteiro. Uma colher. Toda manhã. Assine e ganhe um Kit de Boas-Vindas GRÁTIS. Pule ou cancele quando quiser.'}),
+A('32','cre',{f:'v33',d:117,dt:'19/06/2026',du:'30s',adv:'lifeofanderson_',hl:'Nutrição melhor para dias melhores',hk:'Estou focado em treino há dois anos e meio, mas sou novo nesse estilo de vida de diabético.',cp:'Nutrição melhor para dias melhores. @drinkag1 #fyp'}),
+A('33','cre',{f:'v02',d:117,dt:'19/06/2026',du:'45s',adv:'Tillytreasure',hl:'Um hábito simples de mãe ocupada',hk:'Como mãe ocupada, nem sempre tenho tempo de pensar na minha rotina…',cp:'Tem dia que tudo se encaixa, tem dia que não… mas ter uma coisinha que nunca muda faz diferença. Esse tem sido meu atalho ultimamente, e eu amo como é simples manter.'}),
+A('39','cre',{f:'v11',d:110,dt:'26/06/2026',du:'28s',adv:'mik.hooper',hl:'Nutrição mais-em-um',hk:'Minha rotina matinal é inegociável.',cp:'Cubra mais das suas necessidades nutricionais com AG1⚡ Mais de 75 ingredientes de alta qualidade, fáceis de absorver. ✅ Saúde digestiva ✅ Energia saudável ✅ Imunidade e mais. Certificado NSF.'}),
+A('41','cre',{f:'v12',d:106,dt:'30/06/2026',du:'49s',adv:'Sierra Cain Fitness',hl:'O que eu como num dia de descanso',hk:'Mesmo no dia de descanso você precisa comer — aqui está o que eu comi.',cp:'O que eu como num dia de descanso, ainda priorizando proteína! O drink diário da @drinkag1 é minha mistura de sempre — use meu link especial.'}),
+A('42','cre',{i:'s42',d:106,dt:'30/06/2026',du:'carrossel · 4',adv:'Maria Weaver',hl:'AG1® | Mais do que um pó verde',cp:'Carrossel de creator com 4 cards repetindo a mesma promessa: “AG1 — mais do que um pó verde”.'}),
+A('46','cre',{f:'v18',d:103,dt:'03/07/2026',du:'30s',adv:'liam_mackowski',hl:'Pare de administrar sua base. Comece a elevá-la.',hk:'Esse é o único ritual diário que eu nunca pulo.',cp:'Seu potencial é limitado pela sua base. Se sua nutrição é inconstante, seu rendimento também será. ⚠️ O AG1 foi pensado para ser seu Seguro Nutricional Diário: mais de 70 vitaminas, minerais e ingredientes de alimentos integrais num hábito simples.'}),
+A('51','cre',{f:'v23',d:96,dt:'10/07/2026',du:'34s',adv:'Kwabbie',hl:'Nutrição com respaldo clínico que funciona',hk:'Ok, dei duas semanas pro AG1 e aqui está o que realmente aconteceu.',cp:'Eu sabia que minha alimentação deixava a desejar, mas não tinha noção do efeito disso na minha energia, imunidade e intestino. Aproveitei a oferta do kit de boas-vindas do AG1 e estou amando como tenho me sentido desde então.'}),
+A('38','med',{f:'v03',d:113,dt:'23/06/2026',du:'50s',hl:'Recomendado pelo Dr. Rangan Chatterjee',hk:'Já recomendei isso a milhares de pessoas.',cp:'“Estou fazendo tudo certo — por que ainda sinto que falta alguma coisa?” Foi a pergunta que o Dr. Rangan Chatterjee mais ouviu nas últimas duas décadas. A resposta honesta? Normalmente, volta ao básico.'}),
+A('53','med',{f:'v10',d:94,dt:'28/06/2026',du:'30s',hl:'Recomendado pelo Dr. Rangan Chatterjee',hk:'O jeito mais rápido de desligar sua digestão é estar estressado.',cp:'“Estou fazendo tudo certo — por que ainda sinto que falta alguma coisa?” Foi a pergunta que o Dr. Rangan Chatterjee mais ouviu nas últimas duas décadas. A resposta honesta? Normalmente, volta ao básico.'}),
+A('54','med',{f:'v16',d:93,dt:'29/06/2026',du:'40s',hl:'Recomendado pelo Dr. Rangan Chatterjee',hk:'É bem simples, né? Existem nutrientes básicos que o corpo precisa pra funcionar bem.',cp:'“Estou fazendo tudo certo — por que ainda sinto que falta alguma coisa?” Foi a pergunta que o Dr. Rangan Chatterjee mais ouviu nas últimas duas décadas. A resposta honesta? Normalmente, volta ao básico.'}),
+A('56','med',{f:'v04',d:92,dt:'29/06/2026',du:'40s',hl:'Recomendado pelo Dr. Rangan Chatterjee',hk:'É bem simples, né? Existem nutrientes básicos que o corpo precisa pra funcionar bem.',cp:'“Estou fazendo tudo certo — por que ainda sinto que falta alguma coisa?” Foi a pergunta que o Dr. Rangan Chatterjee mais ouviu nas últimas duas décadas. A resposta honesta? Normalmente, volta ao básico.'}),
+A('10','dep',{f:'v14',d:152,dt:'21/04/2026',du:'15s',hl:'Energia sem a queda',hk:'Antes do AG1, eu tinha dificuldade de manter a constância.',cp:'O AG1 oferece apoio diário de energia com superalimentos e vitaminas do complexo B para manter você em movimento.'}),
+A('26','dep',{f:'v24',d:129,dt:'07/06/2026',du:'47s',hl:'Nutrição diária com respaldo clínico'}),
+A('27','dep',{f:'v21',d:128,dt:'08/06/2026',du:'25s',hl:'Seu drink de saúde diário'}),
+A('36','dep',{f:'v05',d:114,dt:'22/06/2026',du:'34s',hl:'Bem-vindo à nova geração do bem-estar'}),
+A('49','dep',{f:'v31',d:98,dt:'27/06/2026',du:'25s',hl:'Vários benefícios em 1 colher'}),
+A('20','atl',{f:'v29',d:135,dt:'20/04/2026',du:'107s',hl:'Garanta seu Kit AG1 + uma mochila de academia GRÁTIS'}),
+A('18','atl',{f:'v27',d:136,dt:'20/04/2026',du:'48s',hl:'Garanta seu Kit AG1 + uma mochila de academia GRÁTIS'}),
+A('21','atl',{f:'v32',d:135,dt:'20/04/2026',du:'46s',hl:'Garanta seu Kit AG1 + uma mochila de academia GRÁTIS',hk:'Isso aqui é gíria do rúgbi.'}),
+A('03','pro',{i:'s03',d:187,dt:'10/04/2026',du:'estático',hl:'Nutrição com respaldo clínico'}),
+A('04','pro',{i:'s04',d:186,dt:'11/04/2026',du:'estático'}),
+A('16','pro',{i:'s16',d:138,dt:'29/05/2026',du:'carrossel · 3'}),
+A('19','pro',{i:'s19',d:136,dt:'07/05/2026',du:'estático',hl:'Nutrição para todas as fases da vida'}),
+A('31','pro',{f:'v34',d:119,dt:'15/06/2026',du:'19s',hl:'15+ anos. Confiança no mundo inteiro'}),
+A('44','pro',{i:'s44',d:105,dt:'01/07/2026',du:'estático',hl:'Nutrição diária com respaldo clínico'}),
+A('57','pro',{i:'s57',d:92,dt:'14/07/2026',du:'estático',adv:'Dominic Fusco',hl:'Nutrição diária com respaldo clínico'}),
+A('17','ofe',{i:'s17',d:137,dt:'30/05/2026',du:'estático',hl:'Kit de Boas-Vindas grátis',cp:'O AG1 tem mais de 75 ingredientes de fácil absorção — agora com probióticos…'}),
+A('22','ofe',{i:'s22',d:135,dt:'01/06/2026',du:'estático'}),
+A('23','ofe',{i:'s23',d:133,dt:'25/05/2026',du:'estático'}),
+A('40','ofe',{i:'s40',d:107,dt:'29/06/2026',du:'estático'}),
+A('47','ofe',{i:'s47',d:102,dt:'28/06/2026',du:'estático'}),
+A('52','ofe',{i:'s52',d:95,dt:'11/07/2026',du:'estático',adv:'Stacy Sullivan',hl:'Kit de Viagem grátis, feito para a estrada'}),
+A('60','ofe',{i:'s60',d:87,dt:'19/07/2026',du:'estático',hl:'Eleve sua rotina: €20 de desconto no Kit AG1',cp:'O AG1 se encaixa na sua manhã, com apoio nutricional diário para o que julho trouxer. Comece o hábito este mês e receba a oferta exclusiva de julho: 💚 €20 de desconto no primeiro mês (€67 em vez de €87) 💚 gotas de D3+K2 GRÁTIS 💚 5 sachês de viagem GRÁTIS.'}),
+A('06','lan',{f:'v35',d:181,dt:'16/04/2026',du:'30s',hl:'Nunca perca um dia. AG1, agora na Target.'}),
+A('07','lan',{i:'s07',d:180,dt:'17/04/2026',du:'estático',hl:'AGZ. Novidade na Target, no país inteiro.',cp:'O descanso noturno está ao alcance da mão. O AGZ combina magnésio, L-teanina e açafrão para apoiar todas as fases do sono — sem a ressaca da melatonina.'}),
+A('34','lan',{i:'s34',d:117,dt:'19/06/2026',du:'estático',hl:'Comece o dia do jeito certo',cp:'Novo no AG1 Pro? Comece pelo Kit de Boas-Vindas e ganhe uma coqueteleira que dura tanto quanto a sua rotina. Assine e a primeira caixa vem com a coqueteleira AG1 Pro x YETI grátis, junto com o AG1 Pro: certificado NSF for Sport, testado por terceiros, com creatina, Ca-HMB e carnosina de zinco somados à fórmula Next Gen.'}),
+A('55','lan',{f:'v26',d:93,dt:'19/06/2026',du:'7s',adv:'Em Miller',hl:'Comece o dia do jeito certo'}),
+A('58','lan',{i:'s58',d:89,dt:'17/07/2026',du:'estático',adv:'Stephanie Wolfe'}),
+A('59','lan',{i:'s59',d:89,dt:'23/06/2026',du:'estático'})
+];
+var HOOKS=[
+[510,'26×','Por que o meu círculo de amigos também ficou louco pelo AG1 — agora, felizmente, eu também sei.','Warum mein Freundeskreis jetzt auch verrückt nach dem AG1 ist, das weiß ich jetzt zum Glück auch.','y'],
+[205,'6×','Eu quero aproveitar ao máximo cada dia.','I want to make the most of every day.','b'],
+[205,'5×','Eu exijo muito do meu corpo.','I demand a lot of my body.','p'],
+[202,'','As pessoas acham que a parte mais difícil de viajar muito são as estradas longas,','People think the hardest part about travelling a lot is the long drives,','y'],
+[183,'','Você não tem resultado fazendo mais — tem sendo constante.','You don’t get results from doing more, you get them from being consistent.','p'],
+[174,'2×','Hmm. Desde que comecei a tomar isso,','Hmm. Ever since I started drinking this stuff,','b'],
+[157,'','Então, vamos aos detalhes.','So here’s the breakdown.','y'],
+[142,'','Gente, gente, por favor.','Guys, guys please.','p'],
+[141,'3×','Até dietas saudáveis têm lacunas de nutrientes.','Even healthy diets have nutrient gaps.','b'],
+[141,'','A confiança no dia da prova vem de tudo o que você fez todos os dias antes dela.','Confidence on race day comes from everything you did every day before it.','y'],
+[129,'8×','Tomo há uns quatro anos.','I’ve been taking it for about four years now.','p'],
+[124,'3×','Pensa em tudo o que o AG1 substitui — é óbvio.','Think about all the stuff AG1 replaces, it’s a no-brainer.','b']
+];
+var PAGES=['drinkag1.com/en-uk/campaign/rfu-meta?ag1_timer=true','drinkag1.com/en-uk/hugh-jackman-2?ag1_timer=true','drinkag1.com/en-au','drinkag1.com/en-eu/hugh-jackman-2?ag1_timer=true','drinkag1.com/en-eu/campaign/irfu-meta?ag1_timer=true','drinkag1.com/en-eu/campaign/immunity-v5?ag1_timer=true','drinkag1.com/en-eu/product-pouch-new?flavor=original','try.drinkag1.com/landers-essentials-esrg','try.drinkag1.com/landers-essentials-bpg','drinkag1.com/en-au/hugh-jackman','try.drinkag1.com/ag1-pro-performance-optimizer','drinkag1.com/en-nz/idme','drinkag1.com/en-nz/campaign/immunity/ctr','drinkag1.com/en-uk/campaign/immunity-v5','drinkag1.com/en-au/campaign/immunity/ctr','drinkag1.com/en-au/best-green-powder-offers'];
+
+
+SEC.lan.chips=['6 criativos','média 125 dias','2 vídeos','4 estáticos'];
+SEC.ofe.chips=['8 criativos','média 122 dias','8 estáticos'];
+SEC.dep.chips=['8 criativos','média 119 dias','8 vídeos'];
+SEC.atl.chips=['3 criativos','3 vídeos'];
+SEC.atl.chips=['3 criativos','média 135 dias','3 vídeos'];
+SEC.atl.note='Os três entraram no ar no mesmo dia (20/04) e rodam há mais de 130 dias. Em vez de vender, os jogadores de rúgbi da seleção da Inglaterra brincam: “duas verdades e uma mentira”, gíria do esporte. É conteúdo de entretenimento com a oferta colada no fim — o Kit de Boas-Vindas com uma mochila de academia grátis.';
+(function(){
+var by={};ADS.forEach(function(a){by[a.n]=a});
+function X(n,o){for(var k in o)by[n][k]=o[k]}
+function ins(after,a){var i=ADS.indexOf(by[after]);ADS.splice(i+1,0,a);by[a.n]=a}
+var RT_SURF='Tomo há uns quatro anos. É antes de fazer qualquer coisa no dia: encho a garrafa de água, coloco meu AG1 e vai num gole só. Deixo o dia organizado e planejado antes de todo mundo acordar.';
+var CP_SURF='Acorde numa versão mais saudável de você! 🌞 Mais de 75 nutrientes biodisponíveis numa colher. Apoio para o corpo inteiro, toda manhã. Experimente e ganhe um Kit de Boas-Vindas GRÁTIS!';
+var RT_DR='';
+// novos criativos
+ins('27',{n:'30',sec:'dep',f:'v21',d:122,du:'25s',adv:B,hl:'Seu drink de saúde diário',ho:'Your Daily Health Drink',hk:'Tomo há uns quatro anos.',ro:RT_SURF});
+ins('36',{n:'37',sec:'dep',f:'v05',d:114,du:'34s',adv:B});
+ins('49',{n:'50',sec:'dep',f:'v31',d:98,du:'25s',adv:B,hl:'Vários benefícios em 1 colher',hk:'Tomo há uns quatro anos.',ro:RT_SURF});
+ins('42',{n:'43',sec:'cre',i:'s42',d:106,du:'carrossel · 4',adv:'Maria Weaver',hl:'AG1® | Mais do que um pó verde',ho:'AG1® | More Than A Greens Powder',cp:'Carrossel de creator com 4 cards repetindo a mesma promessa: “AG1 — mais do que um pó verde”.'});
+var i17=ADS.indexOf(by['17']);ADS.splice(i17,0,{n:'05',sec:'ofe',i:'s05',d:181,dt:'16/04/2026',du:'estático',adv:B,hl:'🎁 Kit de Boas-Vindas grátis',ho:'🎁 Free Welcome Kit**',cp:'Seu hábito de saúde mais fácil. Ganhe 1 ano de vitamina D3+K2 AG1 e 5 sachês de viagem GRÁTIS ao assinar. ✅ Digestão ✅ Energia saudável ✅ Imunidade ✅ Reposição de nutrientes. Pule ou cancele quando quiser.'});by['05']=ADS[i17];
+// Celebridade
+X('08',{ho:'Trusted by Hugh Jackman'});
+X('09',{pa:'aos -1s',ho:'Morning Thoughts With Hugh Jackman'});
+X('11',{pa:'aos -1s',ho:'Morning Thoughts With Hugh Jackman'});
+['12','13','29'].forEach(function(n){X(n,{ho:'Hugh Jackman Thinks AG1 Is a No Brainer'})});
+X('14',{ho:'Morning Thoughts With Hugh Jackman'});
+X('15',{pa:'aos 5s',ho:'Morning Thoughts With Hugh Jackman'});
+X('24',{pa:'aos 5s',ho:'Morning Thoughts With Hugh Jackman'});
+X('25',{pa:'aos -1s',ho:'Hugh Jackman Thinks AG1 Is a No Brainer'});
+X('28',{ho:'Trusted by Hugh Jackman',ro:'Este vídeo não tem fala transcrita — a mensagem está no texto na tela e na copy.'});
+X('35',{ho:'Trusted by Hugh Jackman'});
+X('45',{ho:'Hugh Jackman’s Secret? AG1.'});
+// Creators
+X('01',{pa:'aos 16s',ho:'My Go-To Daily Health Drink ✅',co:'Since starting AG1 Next Gen, my energy and overall routine have seriously leveled up. One scoop in the morning gives me 75+ essential vitamins, minerals, and nutrients, designed for real absorption and results. It replaces: ✅ Probiotics & Prebiotics ✅ Multivitamin ✅ Vitamin C Tablets ✅ Supergreens ✅ Vitamin B Complex When you subscribe, you get: ✔ AG1 Welcome Kit ✔ 3 FREE Travel Packs ✔ Bottle of D3+K2 Drops † Based on clinical studies in healthy adults ages 18–59, evaluating nutrient biomarkers, microbiome shifts, and bioavailability. Study designs and durations varied. For more information, visit our website. * These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease.'});
+X('02',{pa:'aos 20s',ho:'Supports Whole Body Health'});
+X('33',{pa:'aos 43s'});X('39',{pa:'aos 11s',ho:'More-In-One Nutrition'});X('41',{pa:'aos 6s'});
+X('46',{pa:'aos 9s',ho:'Stop managing your baseline. Start raising it.'});
+X('51',{ho:'Clinically-Backed Nutrition That Works'});
+X('42',{ho:'AG1® | More Than A Greens Powder'});
+// Médico
+X('38',{pa:'aos 17s',ho:'Recommended by Dr Rangan Chatterjee',ro:'Já recomendei isso a milhares de pessoas. Uma das coisas que os pacientes mais me perguntavam era: “Estou fazendo tudo certo, mas por que sinto que falta alguma coisa?” E a resposta honesta normalmente volta ao básico da nutrição. É difícil conseguir tudo o que a gente precisa no contexto de uma vida corrida. Então, pra mim, o AG1 toda manhã cobre o básico: tem micronutrientes essenciais, é rápido de preparar e de tomar, e me ajuda a apoiar minha energia, meu intestino e meu bem-estar geral. Se quiser, dá pra somar a vitamina D3+K2, que ajuda na saúde dos ossos. E eles têm sachês de viagem, porque um hábito só funciona quando viaja com você. Simples, constante, todo dia. É isso.'});
+X('53',{pa:'aos 18s',ho:'Recommended by Dr Rangan Chatterjee',ro:'O jeito mais rápido de desligar sua digestão é estar estressado. Mesmo que você tenha uma dieta 100% de comida de verdade, sem processados, você está assumindo que está absorvendo todos esses nutrientes. Sim, as pessoas estão colocando na boca o que comem, mas, como o intestino não está funcionando bem, elas não estão absorvendo. Acho que algo como o AG1 é uma ótima opção para muita gente, porque cobre essas lacunas e o básico nutricional.'});
+var RT54='É bem simples, né? Existem nutrientes básicos que o corpo precisa pra funcionar bem e, idealmente, a gente tiraria tudo da comida. Mas eu, provavelmente como você, tenho muita coisa acontecendo na vida. E mesmo com a melhor das intenções, não vou conseguir todos esses nutrientes da dieta todo santo dia — pressão de tempo, estresse. Por isso eu tomo AG1: ele me ajuda a sentir que estou cobrindo o básico todos os dias. Quando comecei, há sete anos, percebi que me dava mais energia — e é por isso que continuo tomando. Então, se você quer um pouco mais de energia, por que não experimenta? Que figura.';
+X('54',{pa:'aos 20s',ho:'Recommended by Dr Rangan Chatterjee',ro:RT54});X('56',{pa:'aos 20s',ho:'Recommended by Dr Rangan Chatterjee',ro:RT54});
+// Depoimento
+X('10',{ho:'Energy Support Without The Crash',ro:'Antes do AG1, eu tinha dificuldade de manter a constância. Minha energia era baixa. Hoje, a maior mudança que noto é energia estável — me sinto bem da manhã até a noite.'});
+X('26',{pa:'aos 8s',ho:'Clinically-Backed Daily Nutrition',hk:'Por favor, pare de acreditar que cuidar da saúde é tomar uma montanha de suplementos.',cp:'Bateu aquele cansaço? O AG1 Next Gen apoia sua energia com nutrientes biodisponíveis e vitaminas do complexo B — numa colher, com respaldo de pesquisa clínica. ⚡ Energia diária, sem queda 💚 Clinicamente comprovado para ajudar a preencher lacunas de nutrientes 🥄 Uma colher substitui vários suplementos.'});
+X('27',{pa:'aos 8s',ho:'Your Daily Health Drink',hk:'Tomo há uns quatro anos.',ro:RT_SURF,cp:CP_SURF});
+X('49',{hk:'Tomo há uns quatro anos.',ro:RT_SURF,cp:CP_SURF});
+var RT36='Não beba isso, a não ser que esteja pronto pra sua energia disparar. E essa energia faz toda a diferença! Sem dúvida, o segredo é tomar em jejum. Chacoalha, chacoalha, chacoalha. A fórmula tem mais de 75 minerais, vitaminas, probióticos — olha só o tamanho da lista. É daí que vem a energia. De sabores, tem tropical, tem frutas vermelhas e o meu favorito, que é o cítrico. Em vez de um armário cheio de potes, é só uma colher por dia. Não sinto mais aquela queda das duas da tarde, e meu inchaço melhorou muito. E por menos de US$ 3 por dia na assinatura — difícil de bater.';
+var CP36='🚨 A nova geração do AG1 CHEGOU 🚨 A maioria dos suplementos não tem respaldo clínico — o AG1 Next Gen tem. Apoiado por quatro ensaios clínicos em humanos, a fórmula eleva o padrão com vitaminas, minerais e probióticos atualizados.';
+['36','37'].forEach(function(n){X(n,{pa:n=='36'?'aos 3s':undefined,ho:'Welcome to the Next Gen of Wellness',hl:'Bem-vindo à nova geração do bem-estar',hk:'Não beba isso, a não ser que esteja pronto pra sua energia disparar.',ro:RT36,cp:CP36})});
+// Atletas
+X('18',{hk:'Beleza, pessoal, vou jogar “duas verdades e uma mentira”.',ro:'Essa sou eu. Beleza, pessoal, vou jogar “duas verdades e uma mentira”. Um: tenho o grau 5 de clarinete. Dois: tenho uma foto autografada do Jonny Wilkinson no meu quarto. Três: fui bom o bastante pra jogar no time sub-15 de críquete da Inglaterra. — Consigo te ver como músico… — Acho que a mentira é a foto do Jonny Wilkinson. — Todo mundo ama o Jonny Wilkinson… mas eu não tenho a foto no quarto. Um dia. Isso dói. — Agora as minhas: um, sou parcialmente surdo do ouvido esquerdo. Dois, a gente prepara todas as refeições da semana no domingo à noite. Três, quando como fora, às vezes peço seis pães de alho. — Garanto que o pão de alho é verdade. — Mas consigo te ver preparando marmita, pra ser sincero. — Correto. Era mentira. [segue a brincadeira entre os jogadores do time]',cp:'“É verde… mas não tem gosto de verde.” Agora é a hora de provar você mesmo. Comece com o Kit de Boas-Vindas AG1: 💚 sachê mensal com coqueteleira, colher e pote GRÁTIS 💚 10 sachês de viagem GRÁTIS 💚 vitamina D3+K2 GRÁTIS 💚 mochila de academia AG1 GRÁTIS.'});
+X('21',{pa:'aos -1s',ho:'Claim Your AG1 Welcome Kit + a FREE Gym Bag',ro:'Isso aqui é gíria do rúgbi. “Hospital pass” é um passe terrível, que te deixa vulnerável quando alguém está prestes a te derrubar. — Tenho “Garryowen”. — Um o quê? Você não sabe o que é Garryowen? — Acho que é um termo antigo pra um chute altíssimo. — “Up the jumper”, pra quem não passa muito a bola: quando você está com ela, deixa óbvio, põe debaixo do braço e corre o mais forte que puder. — “Bomb squad” é quando o time faz a divisão 6-2 no banco pra ter mais avançados e coloca todos ao mesmo tempo, pra mandar um recado pro adversário. — “Tight five” são os cinco da frente, da camisa um à cinco. — Aqui diz que provavelmente são os primeiros a chegar no bufê. — Uau.',cp:'“É verde… mas não tem gosto de verde.” Agora é a hora de provar você mesmo. Comece com o Kit de Boas-Vindas AG1: 💚 sachê mensal com coqueteleira, colher e pote GRÁTIS 💚 10 sachês de viagem GRÁTIS 💚 vitamina D3+K2 GRÁTIS 💚 mochila de academia AG1 GRÁTIS.'});
+// Prova
+var CP03='Pronto para elevar sua rotina de saúde? A maioria dos suplementos não tem respaldo científico. O AG1 Next Gen tem. A fórmula é clinicamente comprovada para apoiar a saúde intestinal e preencher lacunas comuns de nutrientes numa colher. 💚 Preenche lacunas de nutrientes 🫐 Probióticos atualizados ⚡ Feito para absorção.';
+X('03',{ho:'Clinically-Backed Nutrition Support',cp:CP03});X('04',{hl:'Nutrição com respaldo clínico',ho:'Clinically-Backed Nutrition Support',cp:CP03});
+X('16',{hl:'Confiança no mundo inteiro. 15+ anos.',ho:'Trusted Globally. 15+ Years.',cp:'Carrossel de 3 cards: “Confiança no mundo inteiro. 15+ anos.” → “Ingredientes que trabalham juntos” → “Só 1 colher por dia”.'});
+X('19',{ho:'Nutrition Support for Every Life Stage',cp:'Não importa a década: o AG1 é a nutrição de base diária que mantém você apoiado.'});
+var CP31='A maioria dos multivitamínicos deixa a desejar. O AG1 reúne mais de 75 nutrientes biodisponíveis — vitaminas, minerais e probióticos — numa colher diária para apoiar a saúde do corpo inteiro. Uma colher. Toda manhã. Assine e ganhe um Kit de Boas-Vindas GRÁTIS. Pule ou cancele quando quiser.';
+X('31',{pa:'aos 16s',ho:'15+ Years. Trusted Globally',hk:'Gente, gente, por favor. Ficamos lisonjeados.',ro:'Gente, gente, por favor. Ficamos lisonjeados — temos visto muito verde por aí ultimamente. Tudo bem, a gente também gosta. Todo mundo está fazendo o “negócio verde” agora, mas a gente passou mais de 15 anos e mais de 50 versões acertando a ciência, pra você não precisar bancar o químico. Recoloque o padrão que a sua saúde merece: escolha o original, AG1.',cp:CP31});
+var CP44='Bateu aquele cansaço? O AG1 Next Gen apoia sua energia com nutrientes biodisponíveis e vitaminas do complexo B — numa colher, com respaldo de pesquisa clínica. ⚡ Energia diária, sem queda 💚 Clinicamente comprovado para ajudar a preencher lacunas de nutrientes 🥄 Uma colher substitui vários suplementos.';
+X('44',{ho:'Clinically-Backed Daily Nutrition',cp:CP44});X('57',{ho:'Clinically-Backed Daily Nutrition',cp:CP44});
+// Oferta
+var CP17='O AG1 tem mais de 75 ingredientes de fácil absorção — agora com probióticos e micronutrientes ATUALIZADOS para apoiar sua saúde e cobrir mais das suas necessidades. ✅ Digestão ✅ Energia saudável ✅ Foco e concentração ✅ Imunidade ✅ Sabor refrescante. Oferta válida para novos assinantes.';
+X('17',{ho:'Free Welcome Kit**',cp:CP17});
+X('22',{hl:'Kit de Boas-Vindas grátis'});
+X('23',{hl:'Não perca sua oferta AG1',ho:'Don’t miss your AG1 offer',cp:'Kit de Boas-Vindas AG1 GRÁTIS ✓ 1 ano de vitamina D3+K2 ✓ 5 sachês de viagem ✓ Experimente agora. Pule ou cancele quando quiser. Oferta válida para novos assinantes.'});
+X('40',{hl:'Energia por SGD 3,50 por dia',ho:'Energy Support for SGD3.50/day**',cp:CP31});
+X('47',{hl:'Kit de Boas-Vindas grátis',ho:'Free Welcome Kit**',cp:CP17});
+X('52',{adv:'Stacy Sullivan FL',ho:'Free Travel Kit, Made for the Road**',cp:'Sua rotina não deveria ficar em casa. O AG1 Next Gen é nutrição de base diária numa colher: vitaminas, minerais, pré e probióticos — num hábito que cabe na mala. Assine e ganhe um Kit de Viagem GRÁTIS: ✅ 7 sachês de viagem ✅ estojo de viagem.'});
+X('60',{ho:'Upgrade Your Routine: Save €20 on your AG1 Welcome Kit'});
+// Lançamentos
+X('06',{ho:'Never Miss a Day. AG1, now at Target.',hk:'Nunca perca um dia. AG1, agora na Target.',ro:'Este vídeo não tem fala transcrita — a mensagem está no texto na tela e na copy.',cp:'Saúde diária agora está na prateleira. Encontre os produtos AG1 nas lojas Target de todo o país.'});
+X('07',{ho:'AGZ. New at Target nationwide.'});
+X('34',{ho:'Start The Day Off Right'});
+var CP34=by['34'].cp;
+X('55',{pa:'aos 12s',ho:'Start The Day Off Right',hk:'Comece o dia do jeito certo',ro:'Este vídeo não tem fala transcrita — a mensagem está no texto na tela e na copy.',cp:CP34});
+X('58',{hl:'Next Gen, com ingredientes novos.',ho:'Next Gen, Plus New Ingredients.',cp:'Tudo do AG1 Next Gen, mais três ingredientes-chave. O AG1 Pro traz a fórmula Next Gen inteira, com respaldo clínico, e soma creatina monohidratada, Ca-HMB e carnosina de zinco para apoiar a preservação muscular e a saúde intestinal avançada — tudo num drink diário de saúde.'});
+X('59',{hl:'Manhãs mais fortes começam aqui.',ho:'Stronger mornings start here.',cp:'O AG1 Pro entrega apoio avançado para músculos e intestino, sobre a base do AG1 Next Gen.'});
+// hooks: ordem e cores como no quadro
+var h=HOOKS[1];HOOKS[1]=HOOKS[2];HOOKS[2]=h;HOOKS[1][4]='p';HOOKS[2][4]='b';
+})();
+var FUN=[
+['1','o','Offer Page','oferta principal','drinkag1.com/best-green-powder-offers','36,2%','147','2.742','A página-mãe: recebe mais de 1 a cada 3 anúncios e é a que mais tem anúncio rodando hoje (147).',['Barra fixa: começa por menos de US$ 3/dia','Hero com preço por dia + garantia de 90 dias','Atletas que tomam AG1 (Hamilton, Felix, Huberman)','Tabela: AG1 × multivitamínico × multimineral','45 mil avaliações + depoimentos em vídeo','Estudo próprio: 97% com mais energia, 91% menos café','Benefícios por área (digestão, imunidade, energia, humor)','FAQ + CTA final']],
+['2','o','Offer Page','campanha por país','drinkag1.com/en-au/campaign/immunity/ctr','14,2%','37','1.077','Mesma página de campanha, versão Austrália. A oferta do mês muda; o molde não.',['Barra com o brinde do mês (boné + kit)','Hero: “provado por 3,9 milhões de pessoas”','Como tomar em 3 passos','Benefícios por área','Planos: trimestral (melhor valor) × mensal (mais popular); brindes riscados','Selos: vegano, sem glúten, sem açúcar','Custo: A$ 109 × A$ 351 em 6 suplementos','Qualidade, atletas e FAQ']],
+['3','o','Offer Page','lançamento (AG1 Pro)','drinkag1.com/pro-performance','8,7%','71','656','O lançamento de 2026 ganhou página própria — e já é o 3º destino da conta.',['Hero “feito para alta performance” com preço e shaker grátis','Os 3 ingredientes novos do AG1 Pro','Comparativo de custo do “stack” de suplementos','60 mil avaliações 5 estrelas','80+ ingredientes · 15 anos de pesquisa · estudos (70%, 73%, 10×)','FAQ + shaker grátis no fechamento']],
+['4','h','Home Branding','home por país','drinkag1.com','8,2%','12','624','Já foi destino grande (612 anúncios desligados), hoje recebe só 12. O tráfego saiu da home e foi para as páginas de oferta.',['Hero com Hugh Jackman: “manhãs melhores, seja qual for o seu ‘Hugh’”','Rotina em cards: energia, imunidade, digestão, estresse','Os ingredientes que movem o AG1','Atletas e especialistas que recomendam','Oferta: kit de boas-vindas com brindes','15 anos de pesquisa (microbioma 10×)','Certificações e testes independentes','Especialistas em saúde','Depoimentos reais + vídeos “Morning People”','FAQ'],'Print home do Reino Unido (15/10)'],
+['5','o','Offer Page','campanha por país','drinkag1.com/en-uk/campaign/immunity-v5','7,7%','83','580','A campanha de imunidade no Reino Unido: segundo maior volume de anúncios ativos hoje.',['Nota do Trustpilot no topo','Promessa: energia, digestão e imunidade','“Substitui até 15 suplementos” + brindes','4 benefícios em cartões','Preço por dia: £ 5,03 separado × £ 2,90 no AG1','Caixa de £ 161 riscado → £ 79','Estudos clínicos (10×, 3 meses, 30 min)','Avaliações verificadas + Hugh Jackman e atletas','FAQ']],
+['6','o','Offer Page','campanha por país','drinkag1.com/apac-us/campaign/immunity/ctr','5,8%','3','',null,['Hero de produto: assinatura trimestral a US$ 69/mês','Kit de boas-vindas + benefícios','Planos, qualidade, avaliações e FAQ — o mesmo molde da Austrália']],
+['7','o','Offer Page','campanha por país','drinkag1.com/en-nz/campaign/immunity/ctr','2,9%','10','',null,['Hero de produto: assinatura trimestral a NZ$ 123/mês','Kit de boas-vindas + benefícios','Planos, qualidade, avaliações e FAQ — o mesmo molde da Austrália']],
+['8','h','Home Branding','home por país','drinkag1.com/en-au','2,6%','9','',null,['Carrossel de oferta: boné + kit grátis por tempo limitado','Benefícios por área','Planos, qualidade, avaliações e FAQ']],
+['9','o','Offer Page','oferta segmentada','drinkag1.com/idme','1,9%','8','',null,['25% off para professores, saúde, militares e socorristas','Ativação em 3 passos via ID.me','Tabela comparativa + atletas','FAQ só sobre o desconto']],
+['10','o','Offer Page','página de produto','drinkag1.com/products/sleep-supplement','1,7%','7','',null,[]]
+];
+var TBL=[
+['try.drinkag1.com/ag1-pro-performance-optimizer','p','Pré-sell','pré-venda do lançamento','4','125','1,7%'],
+['drinkag1.com/womens-health','o','Offer Page','oferta segmentada','4','104','1,4%'],
+['drinkag1.com/hugh-jackman','p','Pré-sell','endosso da celebridade','8','84','1,2%'],
+['drinkag1.com/hugh-jackman','p','Pré-sell','endosso da celebridade','21','70','0,9%'],
+['try.drinkag1.com/landers-essentials-bpg','p','Pré-sell','lander por ângulo','17','50','0,7%'],
+['try.drinkag1.com/landers-essentials-esrg','p','Pré-sell','lander por ângulo','8','43','0,6%'],
+['drinkag1.com/en-au','h','Home Branding','home por país','5','44','0,6%'],
+['drinkag1.com/lander/essentials-fiber-gummies','p','Pré-sell','lander por ângulo','7','37','0,5%'],
+['drinkag1.com/lander/essentials-easy-start-routine-energy','p','Pré-sell','lander por ângulo','7','36','0,5%'],
+['drinkag1.com/lander/essentials-busy-parent-immunity','p','Pré-sell','lander por ângulo','10','34','0,4%'],
+['drinkag1.com/pro-general','o','Offer Page','lançamento (AG1 Pro)','10','28','0,4%'],
+['drinkag1.com/lander/essentials-quality','p','Pré-sell','lander por ângulo','9','26','0,3%'],
+['drinkag1.com/en-eu/campaign/immunity-v5','o','Offer Page','campanha por país','22','22','0,3%'],
+['drinkag1.com/en-eu/product-pouch-new','o','Offer Page','página de produto','17','17','0,2%'],
+['drinkag1.com/en-eu/campaign/irfu-meta','o','Offer Page','parceria esportiva','8','8','0,1%'],
+['drinkag1.com/en-eu/hugh-jackman-2','p','Pré-sell','endosso da celebridade','7','7','0,1%'],
+['drinkag1.com/en-au/partner/rugby-au','o','Offer Page','parceria esportiva','3','6','0,1%'],
+['drinkag1.com/en-uk/hugh-jackman-2','p','Pré-sell','endosso da celebridade','5','5','0,1%'],
+['drinkag1.com/en-uk/campaign/rfu-meta','o','Offer Page','parceria esportiva','3','3','0%']
+];
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var E=function(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var byN={};ADS.forEach(function(a){byN[a.n]=a});
+function poster(a){return a.f?M('p/'+a.f+'.jpg'):M('s/'+a.i+'.jpg')}
+function card(a,o){
+ var b=E('button','ad');b.type='button';b.dataset.n=a.n;
+ var vid=!!a.f,via=a.adv&&a.adv!==B?' <em class="via">via '+esc(a.adv)+'</em>':'';
+ b.innerHTML='<div class="cap">#'+a.n+' <span>· '+(vid?'vídeo · ':'')+esc(a.du)+'</span>'+via+'</div><div class="ph'+(vid?'':' s')+'"><img loading="lazy" alt="" src="'+poster(a)+'"><span class="dd'+(a.d>=187?' g':'')+'">'+a.d+' dias</span>'+(vid?'':'<span class="fm">'+(/carrossel/.test(a.du)?'Carrossel':'IMG')+'</span>')+'<span class="pl"></span></div>'+((a.hk||a.hl)&&!(o&&o.nohk)?'<p class="hk">'+(a.hk?'“'+esc(a.hk)+'”':esc(a.hl))+'</p>':'');
+ if(vid&&matchMedia('(hover:hover)').matches){
+  var v=null,ph=$('.ph',b);
+  b.addEventListener('mouseenter',function(){if(v)return;v=E('video');v.src=M('v/'+a.f+'.mp4');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');ph.insertBefore(v,$('.dd',ph));var p=v.play();if(p&&p.catch)p.catch(function(){})});
+  b.addEventListener('mouseleave',function(){if(v){v.remove();v=null}});
+ }
+ b.addEventListener('click',function(){openAd(a)});
+ return b}
+var dlg=$('#dlg');
+function chip(l,v){return v?'<div><small>'+l+'</small><b>'+esc(v)+'</b></div>':''}
+function tg(id,a,b){return '<div class="tg2" data-t="'+id+'"><button type="button" aria-pressed="true">'+a+'</button><button type="button" aria-pressed="false">'+b+'</button></div>'}
+function openAd(a){
+ var s=SEC[a.sec],vid=!!a.f;
+ var media=vid?'<video controls playsinline autoplay src="'+M('v/'+a.f+'.mp4')+'" poster="'+poster(a)+'"></video>':'<img alt="Anúncio #'+a.n+'" src="'+poster(a)+'">';
+ var rk='#'+a.n+' de 60';
+ dlg.innerHTML='<div class="hd"><b>#'+a.n+'</b><span>'+s.tag+'</span><button type="button" aria-label="Fechar">×</button></div><div class="md">'+media+'</div><div class="mt">'+chip('No ar',a.d+' dias')+chip('Estreia',a.dt)+chip(vid?'Duração':'Formato',a.du)+chip('Produto aparece',a.pa)+chip('Ranking',rk)+chip('Quem anuncia',a.adv)+'</div><div class="bd">'+(a.hl?'<div class="l">Headline</div><h3>'+esc(a.hl)+'</h3>'+(a.ho?'<p class="orig">Original: '+esc(a.ho)+'</p>':''):'')+(a.hk?'<div class="l">Gancho · primeiros segundos</div><div class="hkq">“'+esc(a.hk)+'”</div>':'')+(a.ro?'<button type="button" class="rob" aria-expanded="false">Ver roteiro traduzido do vídeo</button><div class="rot" hidden>'+esc(a.ro)+'</div>':'')+(a.cp?'<div class="l">Copy do anúncio</div>'+(a.co?tg('cp','Português','Original'):'')+'<p class="cpt">'+esc(a.cp)+'</p>':'')+'<a class="meta" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=AG1&search_type=keyword_unordered">Ver na Biblioteca de Anúncios da Meta <span>público ↗</span></a></div>';
+ $('button',dlg).onclick=function(){dlg.close()};
+ var rb=$('.rob',dlg);if(rb)rb.onclick=function(){var r=$('.rot',dlg),o=r.hidden;r.hidden=!o;rb.setAttribute('aria-expanded',String(o));rb.textContent=o?'Esconder roteiro':'Ver roteiro traduzido do vídeo'};
+ var t=$('.tg2',dlg);if(t){var bs=t.querySelectorAll('button');bs.forEach(function(x,i){x.onclick=function(){bs.forEach(function(y){y.setAttribute('aria-pressed','false')});x.setAttribute('aria-pressed','true');$('.cpt',dlg).textContent=i?a.co:a.cp}})}
+ dlg.showModal();dlg.scrollTop=0}
+dlg.addEventListener('close',function(){var v=$('video',dlg);if(v)v.pause();dlg.innerHTML=''});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+var root=$('#p3body');
+// podium
+var pod=E('section','pod wrap');pod.id='podio';
+pod.innerHTML='<div class="tab">Pódio · os 3 vídeos que mais tempo ficaram no ar</div><div class="board" style="--c:#fff7d6;--b:#ecd36e;--p:#ffec9e"><div class="bt"><i>★</i><h2>Pódio de 2026</h2></div><div class="bs" style="margin:10px 0 22px">O tempo no ar é o placar público</div><div class="row"></div></div>';
+['01','02','06'].forEach(function(n,i){var a=byN[n],c=card(a,{nohk:1});c.insertAdjacentHTML('afterbegin','<span class="m">'+(i+1)+'</span>'+(i==0?'<span class="ok">✓</span>':''));c.insertAdjacentHTML('beforeend','<div class="dc">'+a.d+' dias no ar</div>');$('.row',pod).appendChild(c)});
+root.appendChild(pod);
+// sections
+ORDER.forEach(function(k){
+ var s=SEC[k],list=ADS.filter(function(a){return a.sec===k});
+ var w=E('section','sec wrap');w.id='s-'+k;
+ w.innerHTML='<div class="tab">'+s.k+' · '+s.tag+'</div><div class="board" style="--c:'+s.c+';--b:'+s.b+';--p:'+s.p+'"><div class="bh"><div><div class="bt"><i>'+s.k+'</i><h2>'+esc(s.nm)+'</h2></div><div class="bs">'+esc(s.sub)+'</div><div class="ch">'+s.chips.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div></div>'+(s.note?'<div class="note"><small>O que isso ensina</small>'+esc(s.note)+'</div>':'')+'</div><div class="grid"></div></div>';
+ list.forEach(function(a){$('.grid',w).appendChild(card(a))});
+ root.appendChild(w)});
+// DCO
+var d=E('section','sec wrap');d.id='s-dco';
+d.innerHTML='<div class="tab">A máquina que não aparece</div><div class="dco"><div class="big"><b>202</b><p>de 250 anúncios de 2026 que mais rodaram são DCO</p></div><p>DCO é o formato em que a marca sobe peças soltas — títulos, textos, vídeos — e o algoritmo da Meta monta as combinações sozinho. Não existe “o criativo” para copiar: existe um pacote que muda a cada impressão. Os 60 deste quadro são as peças fechadas, as que dá para estudar e modelar.</p>'+[['DCO',202,'81%',1],['Vídeo',23,'9%'],['Estático',23,'9%'],['Catálogo',1,'0%'],['Carrossel',1,'0%']].map(function(r){return '<div class="bar'+(r[3]?' k':'')+'"><span>'+r[0]+'</span><i style="width:'+Math.max(r[1]/202*100,1.5)+'%"></i><em>'+r[1]+' · '+r[2]+'</em></div>'}).join('')+'<div class="lab">Os conceitos mais repetidos da conta (desde 2024)</div>'+[['28×','Conheça seu novo hábito saudável','“Meet Your New Healthy Habit” · até 528 dias no ar'],['28×','AG1: sua rotina diária em 60 segundos (alemão)','“AG1: Deine Tägliche Routine in 60 Sekunden” · até 521 dias no ar'],['17×','AG1: sua rotina diária em 60 segundos','“AG1: Your daily routine in 60 seconds” · até 454 dias no ar'],['7×','AG1: nutrição fundamental mais simples (alemão)','“AG1 – Fundamentale Ernährung einfacher gemacht” · até 543 dias no ar']].map(function(c){return '<div class="cc"><b>'+c[0]+'</b><div><strong>'+c[1]+'</strong><small>'+c[2]+'</small></div></div>'}).join('')+'</div>';
+root.appendChild(d);
+// hooks
+var h=E('section','sec wrap');h.id='s-hooks';
+h.innerHTML='<div class="tab">Hooks · os ganchos que mais tempo ficaram no ar</div><div class="board" style="--c:#fff7d6;--b:#ecd36e;--p:#ffec9e"><div class="secH"><div><div class="bt"><h2>Hooks campeões</h2></div><div class="bs">Primeira frase do vídeo · traduzida</div></div><div class="note"><small>Como ler</small>O número é quantos dias o gancho seguiu rodando. No canto, quantos anúncios diferentes usam a mesma frase.</div></div><div class="hks">'+HOOKS.map(function(k){return '<div class="hk2 '+k[4]+'">'+(k[1]?'<em>'+k[1]+'</em>':'')+'<b>'+k[0]+'<small>dias</small></b><q>“'+esc(k[2])+'”</q><span>'+esc(k[3])+'</span></div>'}).join('')+'</div></div>';
+root.appendChild(h);
+// funnels
+var f=E('section','sec wrap');f.id='s-funis';
+var ty={o:'o',p:'p',h:'h'};
+function U(u){return 'https://'+u}
+function pcard(c){
+ return '<div class="pc"><div class="t"><i>'+c[0]+'</i><span class="tg '+c[1]+'">'+c[2]+'</span><span>'+esc(c[3])+'</span></div><code>'+esc(c[4])+'</code><div class="ns"><div><b>'+c[5]+'</b><small>dos anúncios</small></div><div><b>'+c[6]+'</b><small>ativos hoje</small></div>'+(c[7]?'<div><b>'+c[7]+'</b><small>no total</small></div>':'')+'</div>'+(c[11]?'<small>'+esc(c[11])+'</small>':'')+(c[8]?'<div class="nt">'+esc(c[8])+'</div>':'')+(c[9]&&c[9].length?'<h4>Estrutura da página</h4><ol>'+c[9].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>':'')+'<a class="go" target="_blank" rel="noopener noreferrer" href="'+U(c[4])+'">Abrir página ↗</a></div>'}
+f.innerHTML='<div class="tab">Funis · para onde os anúncios levam</div><div class="fun"><div class="secH"><div><div class="bt"><h2>As páginas da máquina</h2></div><div class="bs" style="background:rgba(26,7,51,.72);color:#ffd27a;border:1.5px solid #3de0d0;border-radius:4px;padding:12px 16px;font:800 14px Archivo;text-transform:uppercase;margin-top:10px">29 páginas de destino · 7.565 anúncios rastreados · 562 ativos hoje</div></div><div class="note"><small>O que isso ensina</small>82% dos anúncios da AG1 caem direto numa Offer Page — a página-mãe de oferta e a mesma campanha clonada por país e moeda. Pré-sell é exceção (7%) e não existe quiz qualificador. A Home Branding já foi destino forte e hoje quase não recebe anúncio novo. O anúncio faz o aquecimento; a página só precisa fechar.</div></div><div class="fb"><i style="width:11.4%;background:#e04b3c"></i><i style="width:7%;background:#2fa55f"></i><i style="width:81.5%;background:#17a597"></i></div><div class="lab" style="margin-top:6px;text-align:center">Sistema de vendas (Brand Ecom)</div><div class="fg five"><div><strong>Home branding</strong><b>11,4%</b><small>3 páginas · 4,6% dos ativos. A vitrine da marca: apresenta, educa e distribui para as ofertas.</small></div><div><strong>Pré-sell</strong><b>7%</b><small>11 páginas · 18,3% dos ativos. Aquece antes da oferta: quiz qualificador, advertorial ou página de ângulo.</small></div><div><strong>Offer page</strong><b>81,5%</b><small>15 páginas · 77% dos ativos. Página de vendas do tráfego pago: preço, prova, garantia e CTA.</small></div><div><strong>Remarketing page</strong><b>—</b><small>Nenhuma página. Nenhuma página identificável. Remarketing roda para quem já visitou — não aparece separado na Biblioteca pública.</small></div><div><strong>Organic page</strong><b>—</b><small>Nenhuma página. Fora do tráfego pago por definição: não aparece na Biblioteca de Anúncios.</small></div></div><p class="src">Percentual = anúncios (ativos + inativos) que apontam para a página ÷ todos os anúncios rastreados nas 29 páginas. É a melhor aproximação pública de tráfego; a Meta não divulga cliques nem verba.</p><div class="lab" style="margin-top:22px">As 10 páginas que mais recebem anúncios</div><div class="pcs">'+FUN.map(function(c){var x=c.slice();x[11]=c[10];return pcard(x)}).join('')+'</div><div class="lab" style="margin-top:26px">As outras 19 páginas · só o link</div><div class="tbw"><table class="tb"><thead><tr><th>Página</th><th>Tipo</th><th>Ativos</th><th>Total</th><th>% dos anúncios</th></tr></thead><tbody>'+TBL.map(function(r){return '<tr><td><a target="_blank" rel="noopener noreferrer" href="'+U(r[0])+'">'+esc(r[0])+'</a></td><td><span class="tg '+r[1]+'">'+r[2]+'</span> <small>'+esc(r[3])+'</small></td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'}).join('')+'</tbody></table></div><p class="src">Fonte: Foreplay Spyder · aba Landing Pages · 15/10/2026. Prints de página inteira capturados pelo Foreplay.</p></div>';
+root.appendChild(f);
+// open / close
+var p2=$('#p2'),p3=$('#p3');
+$('#openP3').addEventListener('click',function(e){e.preventDefault();p3.hidden=false;void p3.offsetWidth;p3.scrollTop=0;p3.classList.add('on')});
+var p4=$('#p4');
+$('#openP4').addEventListener('click',function(e){e.preventDefault();p4.hidden=false;void p4.offsetWidth;p4.scrollTop=0;p4.classList.add('on')});
+$('#p4back').addEventListener('click',function(e){e.preventDefault();p4.classList.remove('on');setTimeout(function(){p4.hidden=true},600)});
+$('#p3back').addEventListener('click',function(e){e.preventDefault();p3.classList.remove('on');setTimeout(function(){p3.hidden=true},600)});
+p3.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=$(a.getAttribute('href'),p3);if(t){var y=t.getBoundingClientRect().top-p3.getBoundingClientRect().top+p3.scrollTop-120;p3.scrollTo({top:y,behavior:'smooth'})}})});
+})();
+
+</script><script>
+(function(){
+var host=document.querySelector('.p2 .logofx');if(!host)return;
+var p2=document.getElementById('p2'),cv=host.querySelector('canvas'),ctx=cv.getContext('2d');
+var S=480,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=S*dpr;cv.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+var src=document.querySelector('img[alt="Símbolo Osprey"]');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var G='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$%&#/<>+=*ΛΣΞΩ';
+function pick(){return G.charAt(Math.floor(Math.random()*G.length))}
+function rnd(a,b){return a+Math.random()*(b-a)}
+var GOLD='224,192,112',HOT='255,226,150',FONT='"JetBrains Mono",ui-monospace,monospace';
+var LW=262,LH=LW*304/324,LX=(S-LW)/2,LY=(S-LH)/2+48,CX=S/2,CY=LY+LH/2;
+function mk(w,h){var c=document.createElement('canvas');c.width=w*dpr;c.height=h*dpr;var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return [c,x]}
+var maskC,black,goldC,fx,fxx,edge=[],inside=[],sprites=[],tip=null,ready=false;
+function prep(img){
+  var a=mk(S,S),b=mk(S,S),g=mk(S,S);
+  a[1].drawImage(img,94,104,324,304,LX,LY,LW,LH);maskC=a[0];
+  b[1].drawImage(maskC,0,0,S,S);b[1].globalCompositeOperation='source-in';b[1].fillStyle='#050403';b[1].fillRect(0,0,S,S);black=b[0];
+  g[1].drawImage(maskC,0,0,S,S);g[1].globalCompositeOperation='source-in';g[1].fillStyle='rgb('+GOLD+')';g[1].fillRect(0,0,S,S);goldC=g[0];
+  var f=mk(S,S);fx=f[0];fxx=f[1];
+  /* pontos da borda da logo (para os relâmpagos) */
+  var t=document.createElement('canvas');t.width=S;t.height=S;var tx=t.getContext('2d');tx.drawImage(maskC,0,0,S,S);
+  var d=tx.getImageData(0,0,S,S).data;function al(x,y){return d[(y*S+x)*4+3]>128}
+  for(var y=6;y<S-6;y+=3)for(var x=6;x<S-6;x+=3){if(al(x,y)&&(!al(x-4,y)||!al(x+4,y)||!al(x,y-4)||!al(x,y+4)))edge.push([x,y])}
+  for(var iy=LY|0;iy<LY+LH;iy+=4)for(var ix=LX|0;ix<LX+LW;ix+=4){if(al(ix,iy))inside.push([ix,iy])}
+  for(var sv=0;sv<9;sv++){var sc=document.createElement('canvas');sc.width=sc.height=128;var sx2=sc.getContext('2d');
+    for(var bl=0;bl<12;bl++){var ang=rnd(0,6.28),dd=Math.pow(Math.random(),.8)*26,bx=64+Math.cos(ang)*dd,by=64+Math.sin(ang)*dd;
+      sx2.save();sx2.translate(bx,by);sx2.rotate(rnd(0,6.28));sx2.scale(rnd(1.2,2.4),rnd(.45,.9));var br=rnd(14,26);
+      var g2=sx2.createRadialGradient(0,0,0,0,0,br);g2.addColorStop(0,'rgba(244,230,196,.30)');g2.addColorStop(.5,'rgba(230,206,150,.12)');g2.addColorStop(1,'rgba(224,192,112,0)');
+      sx2.fillStyle=g2;sx2.fillRect(-br,-br,br*2,br*2);sx2.restore()}
+    sprites.push(sc)}
+  var my=1e9;for(var ei=0;ei<edge.length;ei++)if(edge[ei][1]<my)my=edge[ei][1];
+  var sx=0,sc=0;for(var ej=0;ej<edge.length;ej++)if(edge[ej][1]<my+5){sx+=edge[ej][0];sc++}
+  tip=[sx/sc,my];
+  ready=true;
+}
+function ld(){var im=new Image();im.onload=function(){prep(im)};im.src=src.currentSrc||src.src}
+if(src){if(src.complete&&src.naturalWidth)prep(src);else ld()}
+var cols=[],bolts=[],ext=[],esc=[],smoke=[],wisps=[],wAcc=0,smokeAcc=0,blobs=[],last=0,t0=0,nextBolt=400,flash=0;
+for(var i=0;i<3;i++)blobs.push({x:LX+LW*rnd(.25,.75),y:LY+LH*rnd(.3,.8),r:rnd(60,100),ph:rnd(0,6.28),sp:rnd(.4,.9)});
+/* colunas estilo matrix */
+var CW=13;
+function spawnCol(init){var n=Math.floor(rnd(7,18)),ch=[];for(var i=0;i<n;i++)ch.push(pick());
+  cols.push({x:LX+Math.floor(rnd(0,LW/CW))*CW+CW/2,y:init?rnd(LY,LY+LH):LY-rnd(0,60),v:rnd(55,150),n:n,ch:ch,w:Math.random()<.35})}
+for(var q=0;q<14;q++)spawnCol(true);
+/* relâmpago entre duas pontas */
+function jag(a,b){var p=[a,b];for(var it=0;it<6;it++){var np=[p[0]];for(var i=0;i<p.length-1;i++){var A=p[i],B=p[i+1],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],L=Math.sqrt(dx*dx+dy*dy)||1,off=rnd(-.12,.12)*L;np.push([mx-dy/L*off,my+dx/L*off],B)}p=np}return p}
+function crawl(){var cur=edge[Math.floor(Math.random()*edge.length)],vis={},pts=[cur],n=Math.floor(rnd(16,28));
+  for(var s2=0;s2<n;s2++){var best=null,bd=1e9;for(var i=0;i<edge.length;i++){var q=edge[i];if(vis[i])continue;var d=Math.hypot(q[0]-cur[0],q[1]-cur[1]);if(d<bd&&d>0){bd=d;best=i}}
+    if(best===null||bd>14)break;vis[best]=1;cur=edge[best];pts.push([cur[0]+rnd(-2,2),cur[1]+rnd(-2,2)])}
+  return pts}
+function newBolt(){if(edge.length<10)return;
+  if(Math.random()<.35){var cp=crawl();if(cp.length>6){bolts.push({p:cp,b:[],b2:[],life:0,max:rnd(220,420),seed:Math.random()});flash=.6;return}}var A=edge[Math.floor(Math.random()*edge.length)],B,tries=0;
+  do{B=edge[Math.floor(Math.random()*edge.length)];tries++}while(Math.hypot(A[0]-B[0],A[1]-B[1])<170&&tries<60);
+  var pts=jag(A,B),br=[];var bi=Math.floor(rnd(pts.length*.3,pts.length*.7)),o=pts[bi],ang=rnd(0,6.28),len=rnd(35,80);
+  br=jag(o,[o[0]+Math.cos(ang)*len,o[1]+Math.sin(ang)*len]);
+  var bi2=Math.floor(rnd(pts.length*.5,pts.length*.85)),o2=pts[bi2],ang2=ang+rnd(1.6,3.2),b2=jag(o2,[o2[0]+Math.cos(ang2)*len*.7,o2[1]+Math.sin(ang2)*len*.7]);
+  bolts.push({p:pts,b:br,b2:b2,life:0,max:rnd(180,340),seed:Math.random()});flash=1}
+/* letras de fora com interferência */
+function spawnExt(){var ang=rnd(0,6.28),r=rnd(150,215);ext.push({x:CX+Math.cos(ang)*r*1.0,y:CY+Math.sin(ang)*r*.78,c:pick(),life:0,max:rnd(500,1400),sz:rnd(22,34),cs:0,csw:rnd(70,200)})}
+function spawnEsc(){if(edge.length<10)return;var p=edge[Math.floor(Math.random()*edge.length)],dx=p[0]-CX,dy=p[1]-CY,L=Math.hypot(dx,dy)||1;
+  esc.push({x:p[0],y:p[1],vx:dx/L*rnd(.25,.7)+rnd(-.15,.15),vy:dy/L*rnd(.25,.7)-rnd(.05,.3),c:pick(),life:0,max:rnd(1200,2400),sz:rnd(11,17),cs:0,csw:rnd(90,260)})}
+function drawBolt(bt,k){
+  var al=Math.max(0,1-bt.life/bt.max)*(Math.random()<.25?.35:1);
+  function path(p){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.stroke()}
+  ctx.lineJoin='round';ctx.shadowColor='rgba('+GOLD+',1)';ctx.shadowBlur=14;
+  ctx.strokeStyle='rgba('+GOLD+','+(.45*al)+')';ctx.lineWidth=4;path(bt.p);
+  ctx.shadowBlur=8;ctx.strokeStyle='rgba('+HOT+','+(.98*al)+')';ctx.lineWidth=2;path(bt.p);
+  ctx.lineWidth=1;ctx.strokeStyle='rgba('+HOT+','+(.8*al)+')';if(bt.b&&bt.b.length)path(bt.b);if(bt.b2&&bt.b2.length)path(bt.b2);ctx.shadowBlur=0}
+function drawExt(e){
+  var k=Math.sin(Math.PI*e.life/e.max),fl=Math.random()<.18?.35:1;
+  ctx.font='700 '+e.sz+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';
+  var h=e.sz*1.2,slices=6,sh=h/slices,y0=e.y-h/2;
+  ctx.shadowColor='rgba('+GOLD+',.9)';ctx.shadowBlur=9;
+  for(var i=0;i<slices;i++){
+    var off=(Math.random()<.28)?rnd(-7,7):0;if(Math.random()<.07)continue;
+    ctx.save();ctx.beginPath();ctx.rect(e.x-e.sz,y0+i*sh,e.sz*2,sh+.5);ctx.clip();
+    ctx.fillStyle='rgba('+HOT+','+(.95*k*fl)+')';ctx.fillText(e.c,e.x+off,e.y);ctx.restore()}
+  ctx.shadowBlur=0}
+function frame(t){
+  requestAnimationFrame(frame);
+  if(!ready||!p2.classList.contains('on')||document.hidden)return;
+  if(t-last<33)return;var dt=Math.min(100,t-last);last=t;if(!t0)t0=t;var tt=(t-t0)/1000;
+  /* interior: brilho + colunas matrix */
+  fxx.clearRect(0,0,S,S);fxx.globalCompositeOperation='source-over';
+  for(var b=0;b<blobs.length;b++){var o=blobs[b],bx=o.x+Math.sin(tt*o.sp+o.ph)*34,by=o.y+Math.cos(tt*o.sp*.8+o.ph)*26;
+    var gr=fxx.createRadialGradient(bx,by,0,bx,by,o.r);gr.addColorStop(0,'rgba('+GOLD+','+(.42+.25*flash)+')');gr.addColorStop(.5,'rgba('+GOLD+',.12)');gr.addColorStop(1,'rgba('+GOLD+',0)');
+    fxx.fillStyle=gr;fxx.fillRect(bx-o.r,by-o.r,o.r*2,o.r*2)}
+  fxx.textAlign='center';fxx.textBaseline='middle';fxx.font='600 11px '+FONT;
+  if(cols.length<18&&Math.random()<.2)spawnCol(false);
+  for(var i=cols.length-1;i>=0;i--){var c=cols[i];c.y+=c.v*dt/1000;
+    if(c.y-c.n*CW>LY+LH+10){cols.splice(i,1);continue}
+    for(var k=0;k<c.n;k++){var cy=c.y-k*CW;if(cy<LY-6||cy>LY+LH+6)continue;
+      if(Math.random()<.07)c.ch[k]=pick();
+      var a=Math.pow(1-k/c.n,1.35);
+      if(k===0){fxx.shadowColor='rgba('+GOLD+',1)';fxx.shadowBlur=9;fxx.fillStyle='rgba(255,240,200,.98)'}
+      else{fxx.shadowBlur=k<3?5:0;fxx.fillStyle='rgba('+(c.w?HOT:GOLD)+','+(.9*a)+')'}
+      fxx.fillText(c.ch[k],c.x,cy)}
+    fxx.shadowBlur=0}
+  fxx.globalCompositeOperation='destination-in';fxx.drawImage(maskC,0,0,S,S);fxx.globalCompositeOperation='source-over';
+  /* composição */
+  ctx.clearRect(0,0,S,S);
+  var pulse=.5+.22*Math.sin(tt*1.6)+.35*flash;
+  ctx.save();ctx.shadowColor='rgba('+GOLD+','+Math.min(1,pulse)+')';ctx.shadowBlur=26+14*flash;ctx.drawImage(goldC,0,0,S,S);ctx.restore();
+  ctx.drawImage(black,0,0,S,S);ctx.drawImage(fx,0,0,S,S);
+  if(flash>0){ctx.save();ctx.globalAlpha=.12*flash;ctx.drawImage(goldC,0,0,S,S);ctx.restore();flash=Math.max(0,flash-dt/260)}
+  /* relâmpagos */
+  for(var j=bolts.length-1;j>=0;j--){var bt=bolts[j];bt.life+=dt;if(bt.life>bt.max){bolts.splice(j,1);continue}drawBolt(bt)}
+  /* letras que saem da logo */
+  if(esc.length<18&&Math.random()<.3)spawnEsc();
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(var q=esc.length-1;q>=0;q--){var z=esc[q];z.life+=dt;if(z.life>z.max){esc.splice(q,1);continue}
+    z.x+=z.vx;z.y+=z.vy;z.vx*=.998;z.cs+=dt;if(z.cs>z.csw){z.c=pick();z.cs=0}
+    var kk=Math.sin(Math.PI*z.life/z.max)*(Math.random()<.1?.4:1);
+    ctx.font='600 '+z.sz+'px '+FONT;ctx.shadowColor='rgba('+GOLD+',.9)';ctx.shadowBlur=8;ctx.fillStyle='rgba('+HOT+','+(.85*kk)+')';ctx.fillText(z.c,z.x,z.y)}
+  ctx.shadowBlur=0;
+  /* letras de fora (interferência) */
+  if(ext.length<7&&Math.random()<.16)spawnExt();
+  for(var e=ext.length-1;e>=0;e--){var x=ext[e];x.life+=dt;if(x.life>x.max){ext.splice(e,1);continue}
+    x.cs+=dt;if(x.cs>x.csw){x.c=pick();x.cs=0}drawExt(x)}
+}
+requestAnimationFrame(frame);
+})();
+
+(function(){var im=document.querySelector('img[alt="Símbolo Osprey"]');if(!im)return;
+function go(){var cs=document.querySelectorAll('canvas.gl');if(!cs.length||!im.naturalWidth)return;
+var k=im.naturalWidth/512,sx=94*k,sy=104*k,sw=324*k,sh=304*k;
+cs.forEach(function(c){var w=c.width,h=Math.round(w*304/324);c.height=h;var x=c.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(im,sx,sy,sw,sh,0,0,w,h);x.globalCompositeOperation='source-in';var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#f1dc9a');g.addColorStop(.5,'#e0c070');g.addColorStop(1,'#b8903c');x.fillStyle=g;x.fillRect(0,0,w,h)})}
+if(im.complete)go();else im.addEventListener('load',go)})();
+
+</script>
+</body></html>
